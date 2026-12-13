@@ -1,0 +1,1348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flower Shop | Sài Gòn Phố Floral</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'VNI-Tubes-3';
+    src: url('VNI-Tubes-3.ttf') format('truetype');
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Playfair Display', Georgia, serif;
+    background: #F8F0DF;
+    min-height: 100vh;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    background: #FFE58F;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    font-family: 'VNI-Tubes-3', sans-serif;
+    font-size: 38px;
+    -webkit-text-stroke: 1.2px #8B650D;
+}
+
+header p {
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #788B61;
+    padding: 10px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav > a,
+nav .dropdown > a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+nav > a:hover,
+nav .dropdown > a:hover {
+    background: #8B650D;
+    color: #F9DE68;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 155px;
+    background: #F6E7C1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.dropdown-content a {
+    display: block;
+    color: #684900;
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.dropdown-content a:hover {
+    background: #F9DE68;
+    color: #a00087;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* SHOP TITLE */
+.shop-title {
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+.shop-title h2 {
+    color: #9e7816;
+    margin-bottom: 15px;
+}
+
+.shop-title p {
+    font-size: 17px;
+}
+
+/* MAIN SHOP LAYOUT */
+main {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    flex: 1;
+    width: 100%;
+}
+
+.flower {
+    background: #F6E7C1;
+    padding: 15px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.flower:hover {
+    transform: translateY(-5px);
+}
+
+.flower img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.flower h3 {
+    margin: 12px 0;
+}
+
+.price {
+    color: #1a3500;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+button {
+    padding: 11px 15px;
+    background: #F9DE68;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #9e7816;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* CART */
+.cart {
+    background: #F6E7C1;
+    padding: 20px;
+    border-radius: 15px;
+    width: 310px;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 75px;
+    font-weight: bold;
+}
+
+.cart h2 {
+    text-align: center;
+    color: black;
+}
+
+.cart-item {
+    border-bottom: 1px solid #B87524;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-item button {
+    padding: 5px 9px;
+    margin: 3px;
+}
+
+.remove {
+    background: #F9DE68;
+    font-weight: bold;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.checkout,
+.cancel {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+}
+
+.empty {
+    text-align: center;
+    color: black;
+    padding: 20px 0;
+}
+
+/* FOOTER */
+footer {
+    background: #71865B;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+}
+
+/* CHECKOUT MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    inset: 0;
+    background: rgba(55, 38, 15, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #FFF1D6;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(255,202,91,0.25), transparent 20%),
+        radial-gradient(circle at 100% 100%, rgba(255,202,91,0.25), transparent 20%);
+    width: 100%;
+    max-width: 490px;
+    padding: 25px;
+    border-radius: 18px;
+    margin: auto;
+    box-shadow: 0 5px 30px rgba(89,53,25,0.25);
+    border: 2px solid #E4BE85;
+    position: relative;
+    overflow: hidden;
+}
+
+/* FLORAL DECORATIONS */
+.modal-content::before {
+    content: "🌻";
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 38px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.modal-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    font-size: 25px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.modal-content > * {
+    position: relative;
+    z-index: 2;
+}
+
+.modal-content h2 {
+    text-align: center;
+    color: #593519;
+    margin-bottom: 10px;
+}
+
+/* FORM LABELS */
+.modal-content label {
+    display: block;
+    font-weight: bold;
+    color: #593519;
+    margin-top: 15px;
+}
+
+/* INPUT FIELDS */
+.modal-content input:not([type="radio"]) {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1.5px solid #E4BE85;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #FFFAF0;
+    color: #593519;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #B87524;
+    box-shadow: 0 0 5px rgba(184,117,36,0.2);
+}
+
+/* ORDER SUMMARY */
+.order-summary {
+    background: #F9DFB0;
+    border: 1px solid #E4BE85;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #593519;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #E4BE85;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: bold;
+    color: #8A4E12;
+    margin-top: 12px;
+}
+
+/* PAYMENT METHODS */
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-content label.payment-option {
+    border: 2px solid #E4BE85;
+    border-radius: 12px;
+    padding: 12px 8px;
+    cursor: pointer;
+    background: #FFFAF0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 68px;
+    margin-top: 0;
+    transition: 0.2s;
+}
+
+.payment-option:hover {
+    border-color: #B87524;
+    background: #FFF0D2;
+}
+
+.payment-option.selected {
+    border: 3px solid #B87524;
+    background: #F9DFB0;
+}
+
+.payment-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #B87524;
+}
+
+.payment-logo {
+    width: 55px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.payment-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #593519;
+}
+
+.payment-note {
+    font-size: 12px;
+    color: #80664D;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* MODAL BUTTONS */
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    font-weight: bold;
+    border-radius: 9px;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.confirm-btn {
+    background: #B87524;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background: #925719;
+}
+
+.close-btn {
+    background: #E6C58D;
+    color: #593519;
+}
+
+.close-btn:hover {
+    background: #D5AD6D;
+}
+
+/* RECEIPT */
+.receipt {
+    background: #FFFAF0;
+    color: #593519;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #E4BE85;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 2px dashed #D5AD6D;
+    padding-bottom: 15px;
+}
+
+.receipt-header h2 {
+    color: #B87524;
+}
+
+.receipt-info {
+    margin: 15px 0;
+    line-height: 1.9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.receipt-table th,
+.receipt-table td {
+    padding: 9px 4px;
+    border-bottom: 1px solid #E4BE85;
+    text-align: left;
+}
+
+.receipt-table th:last-child,
+.receipt-table td:last-child {
+    text-align: right;
+}
+
+.receipt-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    color: #8A4E12;
+    padding: 12px 0;
+    border-top: 2px dashed #D5AD6D;
+}
+
+.payment-status {
+    background: #F9DFB0;
+    color: #805018;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.receipt-thanks {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #80664D;
+}
+
+/* FALLING FLOWERS ACROSS THE ENTIRE WEBSITE */
+.falling-flower {
+    position: fixed;
+    top: -40px;
+    z-index: 3001;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.7;
+    animation-name: flowerFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes flowerFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(var(--fall-distance)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+
+    .cart {
+        width: 100%;
+        position: static;
+    }
+
+    .products {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav > a,
+    nav .dropdown > a {
+        padding: 7px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+}
+
+/* PRINT RECEIPT */
+@media print {
+    body.printing * {
+        visibility: hidden !important;
+    }
+
+    body.printing #receiptPanel,
+    body.printing #receiptPanel * {
+        visibility: visible !important;
+    }
+
+    body.printing #receiptPanel {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        background: white;
+    }
+
+    body.printing .receipt {
+        border: none;
+        box-shadow: none;
+    }
+
+    body.printing .no-print {
+        display: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
+    <p>FLORAL</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+
+    <div class="dropdown">
+        <a href="shop.html">Shop</a>
+        <div class="dropdown-content">
+            <a href="shop.html?category=cheapest">Cheapest</a>
+            <a href="shop.html?category=new">New Arrivals</a>
+            <a href="shop.html?category=bestsellers">Best Sellers</a>
+        </div>
+    </div>
+
+    <a href="about.html">About</a>
+
+    <div class="dropdown">
+        <a href="contact.html">Contact</a>
+        <div class="dropdown-content">
+            <a href="contact.html#email">Email Us</a>
+            <a href="contact.html#phone">Phone Number</a>
+            <a href="contact.html#location">Our Location</a>
+        </div>
+    </div>
+</nav>
+
+<section class="shop-title" id="shop">
+    <h2>🌻 Flower Shop 🌻</h2>
+    <p>Choose your favorite flowers and add them to your cart!</p>
+</section>
+
+<main>
+
+<section class="products">
+
+    <div class="flower" data-price="350">
+        <img src="rose.png" alt="Red Roses">
+        <h3>Red Roses</h3>
+        <p class="price">₱350</p>
+        <button type="button" onclick="addToCart('Red Roses',350)">Add to Cart</button>
+    </div>
+
+    <div class="flower" data-price="350">
+        <img src="flower1.png" alt="Pink Roses">
+        <h3>Pink Roses</h3>
+        <p class="price">₱350</p>
+        <button type="button" onclick="addToCart('Pink Roses',350)">Add to Cart</button>
+    </div>
+
+    <div class="flower" data-price="300">
+        <img src="flower2.png" alt="Sunflowers">
+        <h3>Sunflowers</h3>
+        <p class="price">₱300</p>
+        <button type="button" onclick="addToCart('Sunflowers',300)">Add to Cart</button>
+    </div>
+
+    <div class="flower" data-price="400">
+        <img src="flower3.png" alt="White Lilies">
+        <h3>White Lilies</h3>
+        <p class="price">₱400</p>
+        <button type="button" onclick="addToCart('White Lilies',400)">Add to Cart</button>
+    </div>
+
+    <div class="flower" data-price="350">
+        <img src="flower4.png" alt="Tulips">
+        <h3>Tulips</h3>
+        <p class="price">₱350</p>
+        <button type="button" onclick="addToCart('Tulips',350)">Add to Cart</button>
+    </div>
+
+</section>
+
+<aside class="cart">
+    <h2>🛒 Your Cart</h2>
+
+    <div id="cart-items">
+        <p class="empty">Your cart is empty.</p>
+    </div>
+
+    <div class="total">
+        Total: ₱<span id="total">0</span>
+    </div>
+
+    <button type="button" class="checkout" onclick="buyNow()">Buy Now</button>
+    <button type="button" class="cancel" onclick="cancelOrder()">Cancel Order</button>
+</aside>
+
+</main>
+
+<section class="shop-title">
+    <p>We offer beautiful flowers for every special occasion. 🌻</p>
+</section>
+
+<footer>
+    <p>Thank you for shopping with Sài Gòn Phố Floral!</p>
+    <p>© 2026 Sài Gòn Phố Floral. All Rights Reserved.</p>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+
+    <div class="modal-content" id="checkoutBox">
+
+        <div id="checkoutFormSection">
+
+            <h2>Customer Checkout</h2>
+
+            <p style="text-align:center;">
+                Please enter your information.
+            </p>
+
+            <div class="order-summary">
+                <h3>Your Order</h3>
+                <div id="checkoutItems"></div>
+
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span>₱<span id="checkoutTotal">0</span></span>
+                </div>
+            </div>
+
+            <form id="customerForm">
+
+                <label for="customerName">Full Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="80"
+                    required
+                >
+
+                <label for="customerPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="09XXXXXXXXX"
+                    pattern="[0-9]{11}"
+                    minlength="11"
+                    maxlength="11"
+                    title="Enter an 11-digit phone number."
+                    autocomplete="tel"
+                    required
+                >
+
+                <label>Choose Payment Method</label>
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="GCash" required>
+                        <img class="payment-logo" src="gcash.png" alt="GCash">
+                        <span class="payment-name">GCash</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="BDO">
+                        <img class="payment-logo" src="bdo.png" alt="BDO">
+                        <span class="payment-name">BDO</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cash">
+                        <img class="payment-logo"
+                             src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png"
+                             alt="Cash">
+                        <span class="payment-name">Cash</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="MoMo">
+                        <img class="payment-logo" src="momo.webp" alt="MoMo">
+                        <span class="payment-name">MoMo</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="ZaloPay">
+                        <img class="payment-logo" src="zalopay.png" alt="ZaloPay">
+                        <span class="payment-name">ZaloPay</span>
+                    </label>
+
+                </div>
+
+                <p class="payment-note">
+                    Select a payment method to continue.
+                </p>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="confirm-btn">
+                        Confirm Order
+                    </button>
+
+                    <button type="button"
+                            class="close-btn"
+                            onclick="closeCheckout()">
+                        Go Back
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RECEIPT PANEL -->
+        <div id="receiptPanel" style="display:none;">
+
+            <div class="receipt">
+
+                <div class="receipt-header">
+                    <h2>🌻 SÀI GÒN PHỐ 🌻</h2>
+                    <p>OFFICIAL ORDER RECEIPT</p>
+
+                    <h3 style="margin-top:12px;color:green;">
+                        ✓ Order Confirmed!
+                    </h3>
+                </div>
+
+                <div class="receipt-info">
+                    <p><strong>Order Number:</strong> <span id="receiptNumber"></span></p>
+                    <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+                    <p><strong>Time:</strong> <span id="receiptTime"></span></p>
+                    <p><strong>Customer Name:</strong> <span id="receiptName"></span></p>
+                    <p><strong>Phone Number:</strong> <span id="receiptPhone"></span></p>
+                    <p><strong>Payment Method:</strong> <span id="receiptPayment"></span></p>
+                </div>
+
+                <h3>Order Details</h3>
+
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receiptItems"></tbody>
+                </table>
+
+                <div class="receipt-total">
+                    <span>Total:</span>
+                    <span id="receiptTotal"></span>
+                </div>
+
+                <div class="payment-status" id="paymentStatus">
+                    ORDER CONFIRMED
+                </div>
+
+                <p class="receipt-thanks">
+                    Thank you for shopping with us! 🌻<br>
+                    We appreciate your order!
+                </p>
+
+            </div>
+
+            <div class="modal-buttons no-print">
+                <button type="button" onclick="printReceipt()" class="confirm-btn">
+                    🖨 Print Receipt
+                </button>
+
+                <button type="button" onclick="finishOrder()" class="close-btn">
+                    Finish
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+let cart = [];
+let flowerInterval = null;
+
+/* FLOWERS FALLING ACROSS THE ENTIRE WEBSITE */
+
+const flowerTypes = ["🌻", "🌼", "🌷", "🌸", "🌺", "🌹"];
+
+function startFallingFlowers() {
+    stopFallingFlowers();
+
+    const modal = document.getElementById("checkoutModal");
+
+    flowerInterval = setInterval(function() {
+
+        // Stop if checkout is closed.
+        if (!modal.classList.contains("active")) {
+            stopFallingFlowers();
+            return;
+        }
+
+        // Stop if the customer form is no longer showing.
+        if (document.getElementById("checkoutFormSection").style.display === "none") {
+            stopFallingFlowers();
+            return;
+        }
+
+        const flower = document.createElement("span");
+
+        flower.className = "falling-flower";
+
+        flower.textContent =
+            flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+
+        // Random horizontal position across the entire screen.
+        flower.style.left = Math.random() * window.innerWidth + "px";
+
+        flower.style.fontSize = (16 + Math.random() * 18) + "px";
+
+        const duration = 4 + Math.random() * 3;
+
+        flower.style.animationDuration = duration + "s";
+
+        flower.style.setProperty(
+            "--fall-distance",
+            (window.innerHeight + 100) + "px"
+        );
+
+        // Add the flower to the whole webpage.
+        document.body.appendChild(flower);
+
+        setTimeout(function() {
+            flower.remove();
+        }, duration * 1000);
+
+    }, 450);
+}
+
+function stopFallingFlowers() {
+    if (flowerInterval !== null) {
+        clearInterval(flowerInterval);
+        flowerInterval = null;
+    }
+
+    // Remove every falling flower immediately.
+    document.querySelectorAll(".falling-flower").forEach(function(flower) {
+        flower.remove();
+    });
+}
+
+/* ADD TO CART */
+
+function addToCart(name, price) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+}
+
+/* REMOVE ITEM */
+
+function removeItem(name) {
+    cart = cart.filter(item => item.name !== name);
+    updateCart();
+}
+
+/* CHANGE QUANTITY */
+
+function changeQuantity(name, amount) {
+    let item = cart.find(item => item.name === name);
+
+    if (item) {
+        item.quantity += amount;
+
+        if (item.quantity <= 0) {
+            removeItem(name);
+            return;
+        }
+    }
+
+    updateCart();
+}
+
+/* UPDATE CART */
+
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty">Your cart is empty.</p>';
+    }
+
+    cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = "₱" + item.price + " each";
+
+        const decrease = document.createElement("button");
+        decrease.textContent = "-";
+        decrease.type = "button";
+        decrease.onclick = () => changeQuantity(item.name, -1);
+
+        const quantity = document.createTextNode(" " + item.quantity + " ");
+
+        const increase = document.createElement("button");
+        increase.textContent = "+";
+        increase.type = "button";
+        increase.onclick = () => changeQuantity(item.name, 1);
+
+        details.append(name, price, decrease, quantity, increase);
+
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.textContent = "Remove";
+        remove.type = "button";
+        remove.onclick = () => removeItem(item.name);
+
+        row.append(details, remove);
+        cartItems.appendChild(row);
+    });
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("en-PH");
+}
+
+/* BUY NOW */
+
+function buyNow() {
+    if (cart.length === 0) {
+        alert("Your cart is empty! Please add flowers first. 🌻");
+        return;
+    }
+
+    const checkoutItems = document.getElementById("checkoutItems");
+    let total = 0;
+
+    checkoutItems.innerHTML = "";
+
+    cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "summary-item";
+
+        const product = document.createElement("span");
+        product.textContent = item.name + " × " + item.quantity;
+
+        const price = document.createElement("strong");
+        price.textContent = "₱" + subtotal.toLocaleString("en-PH");
+
+        row.append(product, price);
+        checkoutItems.appendChild(row);
+    });
+
+    document.getElementById("checkoutTotal").textContent =
+        total.toLocaleString("en-PH");
+
+    document.getElementById("customerForm").reset();
+
+    updatePaymentSelection();
+
+    document.getElementById("checkoutFormSection").style.display = "block";
+    document.getElementById("receiptPanel").style.display = "none";
+
+    document.getElementById("checkoutModal").classList.add("active");
+
+    // Start the flowers after checkout opens.
+    startFallingFlowers();
+}
+
+/* PAYMENT SELECTION */
+
+function updatePaymentSelection() {
+    document.querySelectorAll(".payment-option").forEach(option => {
+        const radio = option.querySelector("input");
+
+        option.classList.toggle("selected", radio.checked);
+    });
+}
+
+document.querySelectorAll('input[name="payment"]').forEach(radio => {
+    radio.addEventListener("change", updatePaymentSelection);
+});
+
+/* CLOSE CHECKOUT */
+
+function closeCheckout() {
+    stopFallingFlowers();
+
+    document.getElementById("checkoutModal").classList.remove("active");
+}
+
+/* CONFIRM ORDER */
+
+document.getElementById("customerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty! Please add flowers first. 🌻");
+        closeCheckout();
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const paymentInput = document.querySelector('input[name="payment"]:checked');
+
+    if (!name || !/^[0-9]{11}$/.test(phone) || !paymentInput) {
+        alert("Please complete all information correctly.");
+        return;
+    }
+
+    const payment = paymentInput.value;
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("en-PH", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-PH", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+
+    const orderNumber = "FS-" + now.getTime();
+
+    document.getElementById("receiptNumber").textContent = orderNumber;
+    document.getElementById("receiptDate").textContent = date;
+    document.getElementById("receiptTime").textContent = time;
+    document.getElementById("receiptName").textContent = name;
+    document.getElementById("receiptPhone").textContent = phone;
+    document.getElementById("receiptPayment").textContent = payment;
+
+    /* ORDER ITEMS */
+
+    const receiptItems = document.getElementById("receiptItems");
+    receiptItems.innerHTML = "";
+
+    cart.forEach(item => {
+        const row = document.createElement("tr");
+
+        const product = document.createElement("td");
+        product.textContent = item.name;
+
+        const quantity = document.createElement("td");
+        quantity.textContent = item.quantity;
+
+        const price = document.createElement("td");
+        price.textContent = "₱" +
+            (item.price * item.quantity).toLocaleString("en-PH");
+
+        row.append(product, quantity, price);
+        receiptItems.appendChild(row);
+    });
+
+    document.getElementById("receiptTotal").textContent =
+        "₱" + total.toLocaleString("en-PH");
+
+    const status = document.getElementById("paymentStatus");
+
+    if (payment === "Cash") {
+        status.textContent = "ORDER CONFIRMED";
+    } else {
+        status.textContent = "ORDER PLACED";
+    }
+
+    // Stop the falling flowers when the receipt appears.
+    stopFallingFlowers();
+
+    document.getElementById("checkoutFormSection").style.display = "none";
+    document.getElementById("receiptPanel").style.display = "block";
+
+    cart = [];
+    updateCart();
+});
+
+/* PRINT RECEIPT */
+
+function printReceipt() {
+    document.body.classList.add("printing");
+
+    function cleanup() {
+        document.body.classList.remove("printing");
+        window.removeEventListener("afterprint", cleanup);
+    }
+
+    window.addEventListener("afterprint", cleanup);
+
+    window.print();
+}
+
+/* FINISH ORDER */
+
+function finishOrder() {
+    closeCheckout();
+
+    document.getElementById("receiptPanel").style.display = "none";
+}
+
+/* CANCEL ORDER */
+
+function cancelOrder() {
+    if (cart.length === 0) {
+        alert("Your cart is already empty! Please add flowers first. 🌻");
+        return;
+    }
+
+    const confirmation = confirm(
+        "Are you sure you want to cancel your order?"
+    );
+
+    if (confirmation) {
+        cart = [];
+        updateCart();
+        alert("Your order has been cancelled.");
+    }
+}
+
+/* CLICK OUTSIDE CHECKOUT */
+
+document.getElementById("checkoutModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeCheckout();
+    }
+});
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCheckout();
+    }
+});
+
+/* CATEGORY FILTER */
+
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+    const flowers = document.querySelectorAll(".flower");
+
+    if (category === "cheapest") {
+        flowers.forEach(function(flower) {
+            const price = Number(flower.dataset.price);
+            flower.style.display = price < 400 ? "" : "none";
+        });
+    }
+});
+</script>
+
+</body>
+</html>

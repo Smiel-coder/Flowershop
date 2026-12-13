@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sài Gòn Phố | Home</title>
+
+<style>
+
+    @font-face {
+    font-family: 'VNI-Tubes-3';
+    src: url('VNI-Tubes-3.ttf') format('truetype');
+}
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F8F0DF;
+    color: #222;
+    cursor: url("flower-cursor.png") 16 16, auto;
+}
+
+a, button, input, label {
+    cursor: url("flower-cursor.png") 16 16, pointer;
+}
+
+/* HEADER */
+
+header {
+    background: #FFE58F;
+    padding: 18px;
+    text-align: center;
+}
+
+header h1 {
+    color: #8B650D;
+    font-family: 'VNI-Tubes-3', Georgia, serif;
+    font-size: 38px;
+}
+
+header p {
+    color: #4b3510;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background: #788B61;
+    padding: 10px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav > a,
+nav .dropdown > a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+nav > a:hover,
+nav .dropdown > a:hover {
+    background: #8B650D;
+    color: #F9DE68;
+}
+
+/* DROPDOWN */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    background: #F6E7C1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+.dropdown-content a {
+    display: block;
+    color: #684900;
+    text-align: center;
+    padding: 12px 8px;
+    margin: 0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.dropdown-content a:hover {
+    background: #F9DE68;
+    color: #684900;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* HERO BANNER */
+
+.hero {
+    min-height: 390px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(120,139,97,0.80),
+            rgba(120,139,97,0.08)
+        ),
+        url("https://images.unsplash.com/photo-1490750967868-88aa4486c946")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 10%;
+}
+
+.hero-content {
+    max-width: 520px;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.shop-button {
+    display: inline-block;
+    background: #F9DE68;
+    color: #684900;
+    padding: 13px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: #9e7816;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* FEATURED PRODUCTS */
+
+.products-section {
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.products-section h2 {
+    color: #9e7816;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.products-section > p {
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.product {
+    background: #F6E7C1;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product h3 {
+    margin: 13px 0;
+}
+
+.product .price {
+    color: #5b0263;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product a {
+    display: inline-block;
+    background: #F9DE68;
+    color: #684900;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.product a:hover {
+    background: #9e7816;
+    color: white;
+}
+
+/* ABOUT PREVIEW */
+
+.about-preview {
+    background: #F6E7C1;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.about-preview h2 {
+    color: #9e7816;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-preview p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.about-preview a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #8B650D;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.about-preview a:hover {
+    color: #a00087;
+}
+
+/* FOOTER */
+
+footer {
+    background: #788B61;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer p {
+    line-height: 1.7;
+}
+
+/* EMAIL, PHONE AND LOCATION POPUPS */
+
+.email-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.email-card {
+    background: #F8F0DF;
+    width: 320px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.email-card h2 {
+    background: #788B61;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.email-subtitle {
+    color: #788B61;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.email-content {
+    background: #FFF7E8;
+    padding: 18px;
+    border-radius: 15px;
+    color: #684900;
+}
+
+.email-content h3 {
+    color: #788B61;
+    margin-bottom: 10px;
+}
+
+.email-content p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.email-content a {
+    display: block;
+    background: #788B61;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.email-content a:hover {
+    background: #8B650D;
+}
+
+.close-email {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav > a,
+    nav .dropdown > a {
+        padding: 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 30px 25px;
+    }
+
+    .hero-content h2 {
+        font-size: 31px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .products-section {
+        padding: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header id="home">
+    <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
+    <p>FLORAL</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="home.html">Home</a>
+
+    <div class="dropdown">
+        <a href="shop.html">Shop</a>
+
+        <div class="dropdown-content">
+            <a href="shop.html?category=cheapest">Cheapest</a>
+            <a href="shop.html?category=new">New Arrivals</a>
+            <a href="shop.html?category=bestsellers">Best Sellers</a>
+        </div>
+    </div>
+
+    <a href="about.html">About</a>
+
+    <div class="dropdown">
+        <a href="#">Contact</a>
+
+        <div class="dropdown-content">
+            <a href="#" onclick="openEmail(); return false;">Email Us</a>
+            <a href="#" onclick="openPhone(); return false;">Phone Number</a>
+            <a href="#" onclick="openLocation(); return false;">Our Location</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <h2>
+            BEAUTIFUL FLOWERS
+            FOR EVERY SPECIAL MOMENT!
+        </h2>
+
+        <p>
+            Discover our lovely collection of fresh flowers
+            and beautiful bouquets. Make every occasion
+            more memorable with Sài Gòn Phố Floral.
+        </p>
+
+        <a href="shop.html" class="shop-button">
+            SHOP NOW →
+        </a>
+
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="products-section">
+
+    <h2>🌻 Our Featured Flowers 🌻</h2>
+
+    <p>Find the perfect flowers for someone special.</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="rose.png" alt="Red Roses">
+            <h3>Red Roses</h3>
+            <p class="price">₱350</p>
+            <a href="shop.html">View Product</a>
+        </div>
+
+        <div class="product">
+            <img src="flower1.png" alt="Pink Roses">
+            <h3>Pink Roses</h3>
+            <p class="price">₱350</p>
+            <a href="shop.html">View Product</a>
+        </div>
+
+        <div class="product">
+            <img src="flower2.png" alt="Sunflowers">
+            <h3>Sunflowers</h3>
+            <p class="price">₱300</p>
+            <a href="shop.html">View Product</a>
+        </div>
+
+        <div class="product">
+            <img src="flower3.png" alt="White Lilies">
+            <h3>White Lilies</h3>
+            <p class="price">₱400</p>
+            <a href="shop.html">View Product</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT PREVIEW -->
+
+<section class="about-preview">
+
+    <h2>About Sài Gòn Phố Floral</h2>
+
+    <p>
+        Discover our love for flowers and beautiful arrangements.
+    </p>
+
+    <a href="about.html">Learn More About Us →</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Thank you for visiting Sài Gòn Phố Floral!</p>
+    <p>© 2026 Sài Gòn Phố Floral. All Rights Reserved.</p>
+</footer>
+
+<!-- EMAIL POPUP -->
+
+<div id="emailPopup" class="email-popup">
+    <div class="email-card">
+
+        <button class="close-email" onclick="closeEmail()">×</button>
+
+        <h2>✉️ Get in Touch</h2>
+        <p class="email-subtitle">WE'D LOVE TO HEAR FROM YOU</p>
+
+        <div class="email-content">
+            <h3>Email Us</h3>
+
+            <p id="shopEmail">yourname@email.com</p>
+
+            <p>
+                Have a question or want to order flowers?
+                Send us a message!
+            </p>
+
+            <a href="mailto:yourname@email.com">
+                Send an Email ✉️
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- LOCATION POPUP -->
+
+<div id="locationPopup" class="email-popup">
+    <div class="email-card">
+
+        <button class="close-email" onclick="closeLocation()">×</button>
+
+        <h2>📍 Find Us</h2>
+        <p class="email-subtitle">COME VISIT OUR FLOWER SHOP</p>
+
+        <div class="email-content">
+            <h3>Our Location</h3>
+
+            <p id="shopAddress">
+                123 Flower Street, Sài Gòn Phố
+            </p>
+
+            <p>
+                We'd love to welcome you!
+                Visit Sài Gòn Phố Floral and discover
+                our beautiful flower collections.
+            </p>
+
+            <a href="https://maps.app.goo.gl/Jf35zwt8CssRhe1KA"
+               target="_blank"
+               rel="noopener noreferrer">
+                View on Google Maps 📍
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- PHONE POPUP -->
+
+<div id="phonePopup" class="email-popup">
+    <div class="email-card">
+
+        <button class="close-email" onclick="closePhone()">×</button>
+
+        <h2>📞 Contact Us</h2>
+        <p class="email-subtitle">WE'RE JUST A CALL AWAY</p>
+
+        <div class="email-content">
+            <h3>Our Phone Number</h3>
+
+            <p id="shopPhone">09123456789</p>
+
+            <p>
+                Need help with your flower order?
+                Feel free to give us a call!
+            </p>
+
+            <a href="tel:09123456789">
+                Call Us Now 📞
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* OPEN POPUPS */
+
+function openEmail() {
+    document.getElementById("emailPopup").style.display = "flex";
+}
+
+function openPhone() {
+    document.getElementById("phonePopup").style.display = "flex";
+}
+
+function openLocation() {
+    document.getElementById("locationPopup").style.display = "flex";
+}
+
+/* CLOSE POPUPS */
+
+function closeEmail() {
+    document.getElementById("emailPopup").style.display = "none";
+}
+
+function closePhone() {
+    document.getElementById("phonePopup").style.display = "none";
+}
+
+function closeLocation() {
+    document.getElementById("locationPopup").style.display = "none";
+}
+
+/* CLOSE WHEN CLICKING OUTSIDE THE CARD */
+
+document.querySelectorAll(".email-popup").forEach(function(popup) {
+
+    popup.addEventListener("click", function(event) {
+
+        if (event.target === popup) {
+            popup.style.display = "none";
+        }
+
+    });
+
+});
+
+/* CLOSE POPUPS USING ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeEmail();
+        closePhone();
+        closeLocation();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

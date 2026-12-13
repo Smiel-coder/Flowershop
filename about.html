@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Sài Gòn Phố Floral</title>
+
+<style>
+
+    @font-face {
+    font-family: 'VNI-Tubes-3';
+    src: url('VNI-Tubes-3.ttf') format('truetype');
+}
+
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F8F0DF;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    cursor: url("flower-cursor.png") 16 16, auto;
+}
+
+/* HEADER */
+
+header {
+    background: #FFE58F;
+    padding: 18px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ffffff;
+    font-family: 'VNI-Tubes-3', sans-serif;
+    font-size: 38px;
+    -webkit-text-stroke: 1.2px #8B650D;
+}
+
+header p {
+    color: black;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #71865B;
+    padding: 12px;
+    text-align: center;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 0 13px;
+    padding: 7px 12px;
+    font-weight: bold;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #74520c;
+    color: #F9DE68;
+}
+
+/* MAIN ABOUT SECTION */
+
+main {
+    flex: 1;
+    padding: 35px 20px;
+}
+
+.about-title {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.about-title h2 {
+    color: #9e7816;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.about-title p {
+    font-size: 17px;
+}
+
+/* ABOUT BOX */
+
+.about-container {
+    max-width: 850px;
+    margin: 25px auto;
+    background: #F6E7C1;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+.about-container h3 {
+    color: #9e7816;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.about-container p {
+    font-size: 17px;
+    line-height: 2;
+    text-align: justify;
+}
+
+/* FLOWER DECORATION */
+
+.flower-decoration {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #71865B;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: auto;
+}
+
+footer p {
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        margin: 3px;
+        font-size: 13px;
+    }
+
+    .about-container {
+        padding: 25px;
+    }
+
+    .about-container p {
+        font-size: 15px;
+    }
+
+    .about-title h2 {
+        font-size: 25px;
+    }
+
+}
+
+/* NAVIGATION BAR */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background: #788B61;
+    padding: 10px 15px;
+    position: relative;
+    z-index: 1000;
+}
+
+nav > a,
+nav .dropdown > a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    margin: 0;
+    border-radius: 7px;
+}
+
+/* DROPDOWN */
+nav .dropdown {
+    position: relative;
+}
+
+nav .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    background: #F6E7C1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+nav .dropdown-content a {
+    display: block;
+    color: #684900;
+    text-align: center;
+    padding: 12px 8px;
+    margin: 0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+nav .dropdown-content a:hover {
+    background: #F9DE68;
+    color: #a00087;
+}
+
+nav .dropdown:hover .dropdown-content {
+    display: block;
+}
+
+nav > a:hover,
+nav .dropdown > a:hover {
+    background: #8B650D;
+    color: #F9DE68;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
+
+    <p>FLORAL</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+    <nav>
+
+    <a href="home.html">Home</a>
+
+    <div class="dropdown">
+        <a href="shop.html">Shop</a>
+        <div class="dropdown-content">
+            <a href="shop.html?category=cheapest">Cheapest</a>
+            <a href="shop.html?category=new">New Arrivals</a>
+            <a href="shop.html?category=bestsellers">Best Sellers</a>
+        </div>
+    </div>
+
+    <a href="about.html">About</a>
+
+    <div class="dropdown">
+        <a href="contact.html">Contact</a>
+        <div class="dropdown-content">
+            <a href="contact.html#email">Email Us</a>
+            <a href="contact.html#phone">Phone Number</a>
+            <a href="contact.html#location">Our Location</a>
+        </div>
+    </div>
+</nav>
+
+
+</nav>
+
+
+<!-- ABOUT SECTION -->
+
+<main>
+
+    <section class="about-title">
+
+        <h2>🌻 About Our Flower Shop 🌻</h2>
+
+        <p>Get to know the story behind Sài Gòn Phố Floral.</p>
+
+    </section>
+
+
+    <section class="about-container">
+
+        <div class="flower-decoration">
+        </div>
+
+        <h3>About Sài Gòn Phố Floral</h3>
+
+        <p>
+          Sài Gòn Phố Floral is a small flower shop with a big love for the little moments in life. Every bouquet is hand-arranged from fresh flowers, so a birthday, an anniversary, a "thank you" or a simple "thinking of you" always arrives looking its best.
+
+Flowers & gifts, made with care, delivered with a smile. 
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p> Thank you for visiting Sài Gòn Phố Floral! </p>
+
+    <p>© 2026 Sài Gòn Phố Floral. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+</html>
