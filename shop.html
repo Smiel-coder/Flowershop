@@ -1,23 +1,23 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Flower Shop | Sài Gòn Phố Floral</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-@font-face {
-    font-family: 'VNI-Tubes-3';
-    src: url('VNI-Tubes-3.ttf') format('truetype');
 }
 
 html {
@@ -31,28 +31,42 @@ body {
     color: #222;
     display: flex;
     flex-direction: column;
+    cursor: url("flower-cursor.png") 16 16, auto;
 }
 
-/* HEADER */
+a, button, input, label {
+    cursor: url("flower-cursor.png") 16 16, pointer;
+}
+
+/* HEADER AND ELEGANT GOLD LOGO */
+
 header {
-    background: #FFE58F;
-    padding: 20px;
+    background: #FFFDF5;
+    padding: 22px 15px;
     text-align: center;
 }
 
 header h1 {
-    color: white;
-    font-family: 'VNI-Tubes-3', sans-serif;
-    font-size: 38px;
-    -webkit-text-stroke: 1.2px #8B650D;
+    color: #FFFDF5;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1.3;
+    -webkit-text-stroke: 1.5px #D8B96B;
+    text-shadow: 1px 2px 2px rgba(160, 125, 55, 0.20);
 }
 
 header p {
+    color: #B69B64;
     margin-top: 5px;
+    font-size: 14px;
+    letter-spacing: 5px;
     font-weight: bold;
 }
 
 /* NAVIGATION */
+
 nav {
     display: flex;
     justify-content: center;
@@ -74,15 +88,19 @@ nav .dropdown > a {
     font-weight: bold;
     padding: 8px 12px;
     border-radius: 7px;
+    transition: 0.3s;
 }
 
 nav > a:hover,
-nav .dropdown > a:hover {
+nav .dropdown > a:hover,
+nav > a:focus-visible,
+nav .dropdown > a:focus-visible {
     background: #8B650D;
     color: #F9DE68;
 }
 
 /* DROPDOWN */
+
 .dropdown {
     position: relative;
 }
@@ -110,16 +128,19 @@ nav .dropdown > a:hover {
     text-decoration: none;
 }
 
-.dropdown-content a:hover {
+.dropdown-content a:hover,
+.dropdown-content a:focus-visible {
     background: #F9DE68;
-    color: #a00087;
+    color: #684900;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
     display: block;
 }
 
 /* SHOP TITLE */
+
 .shop-title {
     text-align: center;
     padding: 35px 15px 20px;
@@ -135,6 +156,7 @@ nav .dropdown > a:hover {
 }
 
 /* MAIN SHOP LAYOUT */
+
 main {
     display: flex;
     gap: 25px;
@@ -182,13 +204,13 @@ main {
 }
 
 /* BUTTONS */
+
 button {
     padding: 11px 15px;
     background: #F9DE68;
     color: #000;
     border: none;
     border-radius: 8px;
-    cursor: pointer;
     font-size: 14px;
     margin-top: 12px;
     font-weight: bold;
@@ -204,6 +226,7 @@ button:active {
 }
 
 /* CART */
+
 .cart {
     background: #F6E7C1;
     padding: 20px;
@@ -261,6 +284,7 @@ button:active {
 }
 
 /* FOOTER */
+
 footer {
     background: #71865B;
     color: white;
@@ -269,7 +293,93 @@ footer {
     margin-top: auto;
 }
 
+footer p {
+    line-height: 1.7;
+}
+
+/* CONTACT POPUPS - SAME AS HOME PAGE */
+
+.email-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+.email-card {
+    background: #F8F0DF;
+    width: 320px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.email-card h2 {
+    background: #788B61;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.email-subtitle {
+    color: #788B61;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.email-content {
+    background: #FFF7E8;
+    padding: 18px;
+    border-radius: 15px;
+    color: #684900;
+}
+
+.email-content h3 {
+    color: #788B61;
+    margin-bottom: 10px;
+}
+
+.email-content p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.email-content a {
+    display: block;
+    background: #788B61;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.email-content a:hover {
+    background: #8B650D;
+}
+
+.close-email {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+
 /* CHECKOUT MODAL */
+
 .modal {
     display: none;
     position: fixed;
@@ -303,6 +413,7 @@ footer {
 }
 
 /* FLORAL DECORATIONS */
+
 .modal-content::before {
     content: "🌻";
     position: absolute;
@@ -337,6 +448,7 @@ footer {
 }
 
 /* FORM LABELS */
+
 .modal-content label {
     display: block;
     font-weight: bold;
@@ -345,6 +457,7 @@ footer {
 }
 
 /* INPUT FIELDS */
+
 .modal-content input:not([type="radio"]) {
     width: 100%;
     padding: 12px;
@@ -363,6 +476,7 @@ footer {
 }
 
 /* ORDER SUMMARY */
+
 .order-summary {
     background: #F9DFB0;
     border: 1px solid #E4BE85;
@@ -390,6 +504,7 @@ footer {
 }
 
 /* PAYMENT METHODS */
+
 .payment-options {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -449,6 +564,7 @@ footer {
 }
 
 /* MODAL BUTTONS */
+
 .modal-buttons {
     display: flex;
     gap: 10px;
@@ -460,7 +576,6 @@ footer {
     border-radius: 9px;
     padding: 12px;
     border: none;
-    cursor: pointer;
     transition: 0.2s;
 }
 
@@ -483,6 +598,7 @@ footer {
 }
 
 /* RECEIPT */
+
 .receipt {
     background: #FFFAF0;
     color: #593519;
@@ -555,7 +671,8 @@ footer {
     color: #80664D;
 }
 
-/* FALLING FLOWERS ACROSS THE ENTIRE WEBSITE */
+/* FALLING FLOWERS */
+
 .falling-flower {
     position: fixed;
     top: -40px;
@@ -585,6 +702,7 @@ footer {
 }
 
 /* RESPONSIVE */
+
 @media (max-width: 800px) {
     main {
         flex-direction: column;
@@ -601,8 +719,16 @@ footer {
 }
 
 @media (max-width: 480px) {
+
     header h1 {
         font-size: 27px;
+        letter-spacing: 2px;
+        -webkit-text-stroke: 1px #D8B96B;
+    }
+
+    header p {
+        font-size: 12px;
+        letter-spacing: 3px;
     }
 
     nav {
@@ -633,6 +759,7 @@ footer {
 }
 
 /* PRINT RECEIPT */
+
 @media print {
     body.printing * {
         visibility: hidden !important;
@@ -663,21 +790,28 @@ footer {
         display: none !important;
     }
 }
+
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header id="home">
     <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
     <p>FLORAL</p>
 </header>
 
+<!-- NAVIGATION -->
+
 <nav>
+
     <a href="home.html">Home</a>
 
     <div class="dropdown">
         <a href="shop.html">Shop</a>
+
         <div class="dropdown-content">
             <a href="shop.html?category=cheapest">Cheapest</a>
             <a href="shop.html?category=new">New Arrivals</a>
@@ -688,19 +822,25 @@ footer {
     <a href="about.html">About</a>
 
     <div class="dropdown">
-        <a href="contact.html">Contact</a>
+        <a href="#" onclick="return false;">Contact</a>
+
         <div class="dropdown-content">
-            <a href="contact.html#email">Email Us</a>
-            <a href="contact.html#phone">Phone Number</a>
-            <a href="contact.html#location">Our Location</a>
+            <a href="#" onclick="openEmail(); return false;">Email Us</a>
+            <a href="#" onclick="openPhone(); return false;">Phone Number</a>
+            <a href="#" onclick="openLocation(); return false;">Our Location</a>
         </div>
     </div>
+
 </nav>
+
+<!-- SHOP TITLE -->
 
 <section class="shop-title" id="shop">
     <h2>🌻 Flower Shop 🌻</h2>
     <p>Choose your favorite flowers and add them to your cart!</p>
 </section>
+
+<!-- MAIN SHOP -->
 
 <main>
 
@@ -743,6 +883,8 @@ footer {
 
 </section>
 
+<!-- CART -->
+
 <aside class="cart">
     <h2>🛒 Your Cart</h2>
 
@@ -764,12 +906,101 @@ footer {
     <p>We offer beautiful flowers for every special occasion. 🌻</p>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
     <p>Thank you for shopping with Sài Gòn Phố Floral!</p>
     <p>© 2026 Sài Gòn Phố Floral. All Rights Reserved.</p>
 </footer>
 
+<!-- EMAIL POPUP - SAME AS HOME PAGE -->
+
+<div id="emailPopup" class="email-popup">
+    <div class="email-card">
+
+        <button type="button" class="close-email" onclick="closeEmail()">×</button>
+
+        <h2>✉️ Get in Touch</h2>
+        <p class="email-subtitle">WE'D LOVE TO HEAR FROM YOU</p>
+
+        <div class="email-content">
+            <h3>Email Us</h3>
+
+            <p id="shopEmail">yourname@email.com</p>
+
+            <p>
+                Have a question or want to order flowers?
+                Send us a message!
+            </p>
+
+            <a href="mailto:yourname@email.com">
+                Send an Email ✉️
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- LOCATION POPUP - SAME AS HOME PAGE -->
+
+<div id="locationPopup" class="email-popup">
+    <div class="email-card">
+
+        <button type="button" class="close-email" onclick="closeLocation()">×</button>
+
+        <h2>📍 Find Us</h2>
+        <p class="email-subtitle">COME VISIT OUR FLOWER SHOP</p>
+
+        <div class="email-content">
+            <h3>Our Location</h3>
+
+            <p id="shopAddress">
+                123 Flower Street, Sài Gòn Phố
+            </p>
+
+            <p>
+                We'd love to welcome you!
+                Visit Sài Gòn Phố Floral and discover
+                our beautiful flower collections.
+            </p>
+
+            <a href="https://maps.app.goo.gl/Jf35zwt8CssRhe1KA"
+               target="_blank"
+               rel="noopener noreferrer">
+                View on Google Maps 📍
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- PHONE POPUP - SAME AS HOME PAGE -->
+
+<div id="phonePopup" class="email-popup">
+    <div class="email-card">
+
+        <button type="button" class="close-email" onclick="closePhone()">×</button>
+
+        <h2>📞 Contact Us</h2>
+        <p class="email-subtitle">WE'RE JUST A CALL AWAY</p>
+
+        <div class="email-content">
+            <h3>Our Phone Number</h3>
+
+            <p id="shopPhone">09123456789</p>
+
+            <p>
+                Need help with your flower order?
+                Feel free to give us a call!
+            </p>
+
+            <a href="tel:09123456789">
+                Call Us Now 📞
+            </a>
+        </div>
+    </div>
+</div>
+
 <!-- CHECKOUT MODAL -->
+
 <div class="modal" id="checkoutModal">
 
     <div class="modal-content" id="checkoutBox">
@@ -874,14 +1105,15 @@ footer {
             </form>
         </div>
 
-        <!-- RECEIPT PANEL -->
+        <!-- RECEIPT -->
+
         <div id="receiptPanel" style="display:none;">
 
             <div class="receipt">
 
                 <div class="receipt-header">
                     <h2>🌻 SÀI GÒN PHỐ 🌻</h2>
-                    <p>OFFICIAL ORDER RECEIPT</p>
+                    <p>ORDER RECEIPT</p>
 
                     <h3 style="margin-top:12px;color:green;">
                         ✓ Order Confirmed!
@@ -916,7 +1148,7 @@ footer {
                 </div>
 
                 <div class="payment-status" id="paymentStatus">
-                    ORDER CONFIRMED
+                    ORDER PLACED
                 </div>
 
                 <p class="receipt-thanks">
@@ -941,28 +1173,72 @@ footer {
     </div>
 </div>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
 let cart = [];
 let flowerInterval = null;
 
-/* FLOWERS FALLING ACROSS THE ENTIRE WEBSITE */
-
 const flowerTypes = ["🌻", "🌼", "🌷", "🌸", "🌺", "🌹"];
 
+/* CONTACT POPUPS - SAME AS HOME PAGE */
+
+function openEmail() {
+    document.getElementById("emailPopup").style.display = "flex";
+}
+
+function openPhone() {
+    document.getElementById("phonePopup").style.display = "flex";
+}
+
+function openLocation() {
+    document.getElementById("locationPopup").style.display = "flex";
+}
+
+/* CLOSE CONTACT POPUPS */
+
+function closeEmail() {
+    document.getElementById("emailPopup").style.display = "none";
+}
+
+function closePhone() {
+    document.getElementById("phonePopup").style.display = "none";
+}
+
+function closeLocation() {
+    document.getElementById("locationPopup").style.display = "none";
+}
+
+/* CLOSE CONTACT POPUPS WHEN CLICKING OUTSIDE */
+
+document.querySelectorAll(".email-popup").forEach(function(popup) {
+
+    popup.addEventListener("click", function(event) {
+
+        if (event.target === popup) {
+            popup.style.display = "none";
+        }
+
+    });
+
+});
+
+/* FALLING FLOWERS */
+
 function startFallingFlowers() {
+
     stopFallingFlowers();
 
     const modal = document.getElementById("checkoutModal");
 
     flowerInterval = setInterval(function() {
 
-        // Stop if checkout is closed.
         if (!modal.classList.contains("active")) {
             stopFallingFlowers();
             return;
         }
 
-        // Stop if the customer form is no longer showing.
         if (document.getElementById("checkoutFormSection").style.display === "none") {
             stopFallingFlowers();
             return;
@@ -975,9 +1251,7 @@ function startFallingFlowers() {
         flower.textContent =
             flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
 
-        // Random horizontal position across the entire screen.
         flower.style.left = Math.random() * window.innerWidth + "px";
-
         flower.style.fontSize = (16 + Math.random() * 18) + "px";
 
         const duration = 4 + Math.random() * 3;
@@ -989,7 +1263,6 @@ function startFallingFlowers() {
             (window.innerHeight + 100) + "px"
         );
 
-        // Add the flower to the whole webpage.
         document.body.appendChild(flower);
 
         setTimeout(function() {
@@ -1000,12 +1273,12 @@ function startFallingFlowers() {
 }
 
 function stopFallingFlowers() {
+
     if (flowerInterval !== null) {
         clearInterval(flowerInterval);
         flowerInterval = null;
     }
 
-    // Remove every falling flower immediately.
     document.querySelectorAll(".falling-flower").forEach(function(flower) {
         flower.remove();
     });
@@ -1014,6 +1287,7 @@ function stopFallingFlowers() {
 /* ADD TO CART */
 
 function addToCart(name, price) {
+
     let existing = cart.find(item => item.name === name);
 
     if (existing) {
@@ -1039,6 +1313,7 @@ function removeItem(name) {
 /* CHANGE QUANTITY */
 
 function changeQuantity(name, amount) {
+
     let item = cart.find(item => item.name === name);
 
     if (item) {
@@ -1056,6 +1331,7 @@ function changeQuantity(name, amount) {
 /* UPDATE CART */
 
 function updateCart() {
+
     const cartItems = document.getElementById("cart-items");
     let total = 0;
 
@@ -1067,6 +1343,7 @@ function updateCart() {
     }
 
     cart.forEach(item => {
+
         const subtotal = item.price * item.quantity;
         total += subtotal;
 
@@ -1103,6 +1380,7 @@ function updateCart() {
 
         row.append(details, remove);
         cartItems.appendChild(row);
+
     });
 
     document.getElementById("total").textContent =
@@ -1112,6 +1390,7 @@ function updateCart() {
 /* BUY NOW */
 
 function buyNow() {
+
     if (cart.length === 0) {
         alert("Your cart is empty! Please add flowers first. 🌻");
         return;
@@ -1123,6 +1402,7 @@ function buyNow() {
     checkoutItems.innerHTML = "";
 
     cart.forEach(item => {
+
         const subtotal = item.price * item.quantity;
         total += subtotal;
 
@@ -1137,6 +1417,7 @@ function buyNow() {
 
         row.append(product, price);
         checkoutItems.appendChild(row);
+
     });
 
     document.getElementById("checkoutTotal").textContent =
@@ -1151,17 +1432,19 @@ function buyNow() {
 
     document.getElementById("checkoutModal").classList.add("active");
 
-    // Start the flowers after checkout opens.
     startFallingFlowers();
 }
 
 /* PAYMENT SELECTION */
 
 function updatePaymentSelection() {
+
     document.querySelectorAll(".payment-option").forEach(option => {
+
         const radio = option.querySelector("input");
 
         option.classList.toggle("selected", radio.checked);
+
     });
 }
 
@@ -1172,6 +1455,7 @@ document.querySelectorAll('input[name="payment"]').forEach(radio => {
 /* CLOSE CHECKOUT */
 
 function closeCheckout() {
+
     stopFallingFlowers();
 
     document.getElementById("checkoutModal").classList.remove("active");
@@ -1180,6 +1464,7 @@ function closeCheckout() {
 /* CONFIRM ORDER */
 
 document.getElementById("customerForm").addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     if (cart.length === 0) {
@@ -1233,6 +1518,7 @@ document.getElementById("customerForm").addEventListener("submit", function(even
     receiptItems.innerHTML = "";
 
     cart.forEach(item => {
+
         const row = document.createElement("tr");
 
         const product = document.createElement("td");
@@ -1247,6 +1533,7 @@ document.getElementById("customerForm").addEventListener("submit", function(even
 
         row.append(product, quantity, price);
         receiptItems.appendChild(row);
+
     });
 
     document.getElementById("receiptTotal").textContent =
@@ -1255,12 +1542,11 @@ document.getElementById("customerForm").addEventListener("submit", function(even
     const status = document.getElementById("paymentStatus");
 
     if (payment === "Cash") {
-        status.textContent = "ORDER CONFIRMED";
+        status.textContent = "ORDER PLACED - CASH PAYMENT";
     } else {
-        status.textContent = "ORDER PLACED";
+        status.textContent = "ORDER PLACED - PAYMENT NOT VERIFIED";
     }
 
-    // Stop the falling flowers when the receipt appears.
     stopFallingFlowers();
 
     document.getElementById("checkoutFormSection").style.display = "none";
@@ -1268,11 +1554,13 @@ document.getElementById("customerForm").addEventListener("submit", function(even
 
     cart = [];
     updateCart();
+
 });
 
 /* PRINT RECEIPT */
 
 function printReceipt() {
+
     document.body.classList.add("printing");
 
     function cleanup() {
@@ -1288,6 +1576,7 @@ function printReceipt() {
 /* FINISH ORDER */
 
 function finishOrder() {
+
     closeCheckout();
 
     document.getElementById("receiptPanel").style.display = "none";
@@ -1296,6 +1585,7 @@ function finishOrder() {
 /* CANCEL ORDER */
 
 function cancelOrder() {
+
     if (cart.length === 0) {
         alert("Your cart is already empty! Please add flowers first. 🌻");
         return;
@@ -1315,33 +1605,48 @@ function cancelOrder() {
 /* CLICK OUTSIDE CHECKOUT */
 
 document.getElementById("checkoutModal").addEventListener("click", function(event) {
+
     if (event.target === this) {
         closeCheckout();
     }
+
 });
 
 /* ESCAPE KEY */
 
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeCheckout();
+        closeEmail();
+        closePhone();
+        closeLocation();
     }
+
 });
 
 /* CATEGORY FILTER */
 
 document.addEventListener("DOMContentLoaded", function() {
+
     const params = new URLSearchParams(window.location.search);
     const category = params.get("category");
     const flowers = document.querySelectorAll(".flower");
 
     if (category === "cheapest") {
+
         flowers.forEach(function(flower) {
+
             const price = Number(flower.dataset.price);
+
             flower.style.display = price < 400 ? "" : "none";
+
         });
+
     }
+
 });
+
 </script>
 
 </body>

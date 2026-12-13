@@ -3,19 +3,12 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>About Us | Sài Gòn Phố Floral</title>
 
 <style>
-
-    @font-face {
-    font-family: 'VNI-Tubes-3';
-    src: url('VNI-Tubes-3.ttf') format('truetype');
-}
-
 
 /* GENERAL */
 
@@ -35,49 +28,107 @@ body {
     cursor: url("flower-cursor.png") 16 16, auto;
 }
 
-/* HEADER */
+a, button {
+    cursor: url("flower-cursor.png") 16 16, pointer;
+}
+
+/* HEADER AND ELEGANT GOLD LOGO */
 
 header {
-    background: #FFE58F;
-    padding: 18px;
+    background: #FFFDF5;
+    padding: 22px 15px;
     text-align: center;
 }
 
 header h1 {
-    color: #ffffff;
-    font-family: 'VNI-Tubes-3', sans-serif;
-    font-size: 38px;
-    -webkit-text-stroke: 1.2px #8B650D;
+    color: #FFFDF5;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1.3;
+    -webkit-text-stroke: 1.5px #D8B96B;
+    text-shadow: 1px 2px 2px rgba(160, 125, 55, 0.20);
 }
 
 header p {
-    color: black;
+    color: #B69B64;
     margin-top: 5px;
-    font-size: 15px;
+    font-size: 14px;
+    letter-spacing: 5px;
+    font-weight: bold;
 }
 
 /* NAVIGATION */
 
 nav {
-    background: #71865B;
-    padding: 12px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    background: #788B61;
+    padding: 10px 15px;
+    position: relative;
+    z-index: 1000;
 }
 
-nav a {
-    display: inline-block;
+nav > a,
+nav .dropdown > a {
+    display: block;
     color: white;
     text-decoration: none;
-    margin: 0 13px;
-    padding: 7px 12px;
     font-weight: bold;
+    padding: 8px 12px;
+    margin: 0;
     border-radius: 7px;
     transition: 0.3s;
 }
 
-nav a:hover {
-    background: #74520c;
+nav > a:hover,
+nav .dropdown > a:hover {
+    background: #8B650D;
     color: #F9DE68;
+}
+
+/* DROPDOWN */
+
+nav .dropdown {
+    position: relative;
+}
+
+nav .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    background: #F6E7C1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 2000;
+}
+
+nav .dropdown-content a {
+    display: block;
+    color: #684900;
+    text-align: center;
+    padding: 12px 8px;
+    margin: 0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+nav .dropdown-content a:hover {
+    background: #F9DE68;
+    color: #a00087;
+}
+
+nav .dropdown:hover .dropdown-content,
+nav .dropdown:focus-within .dropdown-content {
+    display: block;
 }
 
 /* MAIN ABOUT SECTION */
@@ -137,7 +188,7 @@ main {
 /* FOOTER */
 
 footer {
-    background: #71865B;
+    background: #788B61;
     color: white;
     text-align: center;
     padding: 18px;
@@ -148,17 +199,79 @@ footer p {
     line-height: 1.7;
 }
 
+/* CONTACT POPUP */
+
+.contact-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contact-popup-content {
+    background: #FFFDF5;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.contact-popup-content h3 {
+    color: #9e7816;
+    margin-bottom: 15px;
+}
+
+.contact-popup-content p {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.close-popup {
+    margin-top: 20px;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #788B61;
+    color: white;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-popup:hover {
+    background: #8B650D;
+}
+
 /* MOBILE */
 
 @media (max-width: 600px) {
 
     header h1 {
         font-size: 27px;
+        letter-spacing: 2px;
+        -webkit-text-stroke: 1px #D8B96B;
     }
 
-    nav a {
-        margin: 3px;
+    header p {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    nav {
+        gap: 5px;
+        padding: 10px 5px;
+    }
+
+    nav > a,
+    nav .dropdown > a {
         font-size: 13px;
+        padding: 8px;
     }
 
     .about-container {
@@ -173,77 +286,12 @@ footer p {
         font-size: 25px;
     }
 
-}
-
-/* NAVIGATION BAR */
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    background: #788B61;
-    padding: 10px 15px;
-    position: relative;
-    z-index: 1000;
-}
-
-nav > a,
-nav .dropdown > a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 8px 12px;
-    margin: 0;
-    border-radius: 7px;
-}
-
-/* DROPDOWN */
-nav .dropdown {
-    position: relative;
-}
-
-nav .dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 150px;
-    background: #F6E7C1;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    overflow: hidden;
-    z-index: 2000;
-}
-
-nav .dropdown-content a {
-    display: block;
-    color: #684900;
-    text-align: center;
-    padding: 12px 8px;
-    margin: 0;
-    font-size: 13px;
-    text-decoration: none;
-}
-
-nav .dropdown-content a:hover {
-    background: #F9DE68;
-    color: #a00087;
-}
-
-nav .dropdown:hover .dropdown-content {
-    display: block;
-}
-
-nav > a:hover,
-nav .dropdown > a:hover {
-    background: #8B650D;
-    color: #F9DE68;
+    .contact-popup-content {
+        padding: 23px;
+    }
 }
 
 </style>
-
 </head>
 
 <body>
@@ -251,17 +299,13 @@ nav .dropdown > a:hover {
 <!-- HEADER -->
 
 <header>
-
     <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
-
     <p>FLORAL</p>
-
 </header>
-
 
 <!-- NAVIGATION -->
 
-    <nav>
+<nav>
 
     <a href="home.html">Home</a>
 
@@ -277,60 +321,113 @@ nav .dropdown > a:hover {
     <a href="about.html">About</a>
 
     <div class="dropdown">
-        <a href="contact.html">Contact</a>
+        <a href="#" onclick="return false;">Contact</a>
         <div class="dropdown-content">
-            <a href="contact.html#email">Email Us</a>
-            <a href="contact.html#phone">Phone Number</a>
-            <a href="contact.html#location">Our Location</a>
+            <a href="#" onclick="openContact('email'); return false;">Email Us</a>
+            <a href="#" onclick="openContact('phone'); return false;">Phone Number</a>
+            <a href="#" onclick="openContact('location'); return false;">Our Location</a>
         </div>
     </div>
-</nav>
-
 
 </nav>
-
 
 <!-- ABOUT SECTION -->
 
 <main>
 
     <section class="about-title">
-
         <h2>🌻 About Our Flower Shop 🌻</h2>
-
-        <p>Get to know the story behind Sài Gòn Phố Floral.</p>
-
+        <p></p>
     </section>
-
 
     <section class="about-container">
 
-        <div class="flower-decoration">
-        </div>
+        <div class="flower-decoration"></div>
 
         <h3>About Sài Gòn Phố Floral</h3>
 
         <p>
-          Sài Gòn Phố Floral is a small flower shop with a big love for the little moments in life. Every bouquet is hand-arranged from fresh flowers, so a birthday, an anniversary, a "thank you" or a simple "thinking of you" always arrives looking its best.
-
-Flowers & gifts, made with care, delivered with a smile. 
+            Sài Gòn Phố Floral is a small flower shop with a big love for the little moments in life. Every bouquet is hand-arranged from fresh flowers, so a birthday, an anniversary, a "thank you" or a simple "thinking of you" always arrives looking its best.
+            Flowers & gifts, made with care, delivered with a smile.
         </p>
 
     </section>
 
 </main>
 
+<!-- CONTACT POPUP -->
+
+<div class="contact-popup" id="contactPopup" onclick="closeContact(event)">
+
+    <div class="contact-popup-content" onclick="event.stopPropagation()">
+
+        <h3 id="contactTitle">Contact Us</h3>
+
+        <p id="contactDetails"></p>
+
+        <button class="close-popup" type="button" onclick="closeContact()">
+            Close
+        </button>
+
+    </div>
+
+</div>
 
 <!-- FOOTER -->
 
 <footer>
-
-    <p> Thank you for visiting Sài Gòn Phố Floral! </p>
-
+    <p>Thank you for visiting Sài Gòn Phố Floral!</p>
     <p>© 2026 Sài Gòn Phố Floral. All Rights Reserved.</p>
-
 </footer>
 
+<script>
+
+/* CONTACT POPUP */
+
+function openContact(type) {
+
+    const popup = document.getElementById("contactPopup");
+    const title = document.getElementById("contactTitle");
+    const details = document.getElementById("contactDetails");
+
+    if (type === "email") {
+        title.textContent = "Email Us";
+        details.textContent = "<info@sai-gon-pho.com>";
+    }
+
+    else if (type === "phone") {
+        title.textContent = "Phone Number";
+        details.textContent = "0987654321";
+    }
+
+    else if (type === "location") {
+        title.textContent = "Our Location";
+        details.textContent = "123 Flower Street, Sài Gòn";
+    }
+
+    popup.style.display = "flex";
+}
+
+function closeContact(event) {
+
+    if (event && event.target !== document.getElementById("contactPopup")) {
+        return;
+    }
+
+    document.getElementById("contactPopup").style.display = "none";
+}
+
+/* CLOSE POPUP WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        document.getElementById("contactPopup").style.display = "none";
+    }
+
+});
+
+</script>
 
 </body>
 </html>

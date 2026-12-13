@@ -9,11 +9,6 @@
 
 <style>
 
-    @font-face {
-    font-family: 'VNI-Tubes-3';
-    src: url('VNI-Tubes-3.ttf') format('truetype');
-}
-
 /* GENERAL */
 
 * {
@@ -37,24 +32,30 @@ a, button, input, label {
     cursor: url("flower-cursor.png") 16 16, pointer;
 }
 
-/* HEADER */
+/* HEADER AND LOGO */
 
 header {
-    background: #FFE58F;
-    padding: 18px;
+    background: #FFFDF5;
+    padding: 22px 15px;
     text-align: center;
 }
 
 header h1 {
-    color: #8B650D;
-    font-family: 'VNI-Tubes-3', Georgia, serif;
-    font-size: 38px;
+    color: #FFFDF5;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1.3;
+    -webkit-text-stroke: 1.5px #D8B96B;
+    text-shadow: 1px 2px 2px rgba(160, 125, 55, 0.20);
 }
 
 header p {
-    color: #4b3510;
+    color: #B69B64;
     margin-top: 5px;
-    font-size: 15px;
+    font-size: 14px;
+    letter-spacing: 5px;
 }
 
 /* NAVIGATION */
@@ -85,7 +86,9 @@ nav .dropdown > a {
 }
 
 nav > a:hover,
-nav .dropdown > a:hover {
+nav .dropdown > a:hover,
+nav > a:focus-visible,
+nav .dropdown > a:focus-visible {
     background: #8B650D;
     color: #F9DE68;
 }
@@ -120,12 +123,14 @@ nav .dropdown > a:hover {
     text-decoration: none;
 }
 
-.dropdown-content a:hover {
+.dropdown-content a:hover,
+.dropdown-content a:focus-visible {
     background: #F9DE68;
     color: #684900;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
     display: block;
 }
 
@@ -297,7 +302,7 @@ footer p {
     line-height: 1.7;
 }
 
-/* EMAIL, PHONE AND LOCATION POPUPS */
+/* CONTACT POPUPS */
 
 .email-popup {
     display: none;
@@ -381,8 +386,16 @@ footer p {
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
+
     header h1 {
         font-size: 27px;
+        letter-spacing: 2px;
+        -webkit-text-stroke: 1px #D8B96B;
+    }
+
+    header p {
+        font-size: 12px;
+        letter-spacing: 3px;
     }
 
     nav {
@@ -412,6 +425,7 @@ footer p {
         padding: 30px 15px;
     }
 }
+
 </style>
 </head>
 
@@ -542,7 +556,7 @@ footer p {
 <div id="emailPopup" class="email-popup">
     <div class="email-card">
 
-        <button class="close-email" onclick="closeEmail()">×</button>
+        <button type="button" class="close-email" onclick="closeEmail()">×</button>
 
         <h2>✉️ Get in Touch</h2>
         <p class="email-subtitle">WE'D LOVE TO HEAR FROM YOU</p>
@@ -569,7 +583,7 @@ footer p {
 <div id="locationPopup" class="email-popup">
     <div class="email-card">
 
-        <button class="close-email" onclick="closeLocation()">×</button>
+        <button type="button" class="close-email" onclick="closeLocation()">×</button>
 
         <h2>📍 Find Us</h2>
         <p class="email-subtitle">COME VISIT OUR FLOWER SHOP</p>
@@ -601,7 +615,7 @@ footer p {
 <div id="phonePopup" class="email-popup">
     <div class="email-card">
 
-        <button class="close-email" onclick="closePhone()">×</button>
+        <button type="button" class="close-email" onclick="closePhone()">×</button>
 
         <h2>📞 Contact Us</h2>
         <p class="email-subtitle">WE'RE JUST A CALL AWAY</p>
