@@ -1,0 +1,1418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Sài Gòn Phố Floral</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    cursor: url("flower-cursor.png") 16 16, auto;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+    cursor: url("flower-cursor.png") 16 16, pointer;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F8F0DF;
+    color: #3F4936;
+}
+
+/* LOGIN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #FFFDF5;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #788B61;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #777;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    border: 1px solid #D8CFB8;
+    border-radius: 8px;
+    background: white;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.primary-btn {
+    background: #788B61;
+    color: white;
+    width: 100%;
+}
+
+.danger-btn {
+    background: #B75B50;
+    color: white;
+}
+
+.edit-btn {
+    background: #D8B96C;
+    color: #3F4936;
+}
+
+.small-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    margin: 3px;
+}
+
+.message {
+    margin-top: 15px;
+    text-align: center;
+    color: #B75B50;
+    font-size: 14px;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+}
+
+header {
+    background: #788B61;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.logout-btn {
+    background: #F8F0DF;
+    color: #3F4936;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #FFFDF5;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #788B61;
+}
+
+.section {
+    background: #FFFDF5;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #788B61;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 18px;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.save-btn {
+    background: #788B61;
+    color: white;
+}
+
+.cancel-btn {
+    background: #E8E0CE;
+    color: #3F4936;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #E9E1D0;
+    font-size: 13px;
+}
+
+th {
+    background: #F1EBD9;
+    color: #536346;
+}
+
+td img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.status-select {
+    min-width: 130px;
+    margin: 0;
+}
+
+.status-text {
+    color: #788B61;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+#dashboardMessage {
+    margin-bottom: 15px;
+    color: #B75B50;
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+
+<div class="login-container" id="loginPage">
+
+    <div class="login-box">
+
+        <h1>SÀI GÒN PHỐ</h1>
+        <p>FLORAL ADMIN PANEL</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Enter admin email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit" class="primary-btn" id="loginButton">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+        <div class="message" id="loginMessage"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="dashboard">
+
+    <header>
+
+        <div>
+            <h1>SÀI GÒN PHỐ FLORAL</h1>
+            <p>ADMINISTRATION DASHBOARD</p>
+        </div>
+
+        <button class="logout-btn" id="logoutButton">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="welcome">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage your flowers, products, and customer orders here.</p>
+        </div>
+
+        <div id="dashboardMessage"></div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h2 id="totalProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Active Products</p>
+                <h2 id="activeProducts">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT MANAGEMENT -->
+
+        <section class="section">
+
+            <h2>Product Management</h2>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Flower Name</label>
+                        <input
+                            type="text"
+                            id="productName"
+                            placeholder="Enter flower name"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Category</label>
+                        <input
+                            type="text"
+                            id="productCategory"
+                            placeholder="Enter category"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Price (₱)</label>
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Stock Quantity</label>
+                        <input
+                            type="number"
+                            id="productStock"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="full">
+                        <label>Image URL / File Path</label>
+                        <input
+                            type="text"
+                            id="productImage"
+                            placeholder="Example: rose.png"
+                            required
+                        >
+                    </div>
+
+                    <div class="full">
+                        <label>Description</label>
+                        <textarea
+                            id="productDescription"
+                            rows="3"
+                            placeholder="Write product description..."
+                        ></textarea>
+                    </div>
+
+                    <div class="full">
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="productActive"
+                                checked
+                                style="width:auto; margin-right:7px;"
+                            >
+                            Product is active and visible in shop
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="save-btn" id="saveProductButton">
+                        Add Product
+                    </button>
+
+                    <button type="button" class="cancel-btn" id="clearProductButton">
+                        Clear Form
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- PRODUCT LIST -->
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>All Products</h2>
+
+                <button class="save-btn" id="refreshProductsButton">
+                    Refresh Products
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productsTable">
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                Loading products...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER MANAGEMENT -->
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>Customer Orders</h2>
+
+                <button class="save-btn" id="refreshOrdersButton">
+                    Refresh Orders
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order Number</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Payment Status</th>
+                            <th>Order Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Loading orders...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SUPABASE + ADMIN JAVASCRIPT -->
+
+<script type="module">
+
+import { createClient } from
+"https://esm.sh/@supabase/supabase-js@2";
+
+
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
+
+// Replace these with your actual Supabase details.
+// Use your Project URL and Publishable Key.
+// NEVER put your service_role key here.
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+/* =====================================
+   PAGE ELEMENTS
+===================================== */
+
+const loginPage = document.getElementById("loginPage");
+const dashboard = document.getElementById("dashboard");
+
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+const productForm = document.getElementById("productForm");
+const productsTable = document.getElementById("productsTable");
+const ordersTable = document.getElementById("ordersTable");
+
+let currentProducts = [];
+let currentOrders = [];
+let isAdmin = false;
+
+
+/* =====================================
+   HELPER FUNCTIONS
+===================================== */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+
+function showMessage(message) {
+
+    document.getElementById("dashboardMessage").textContent = message;
+
+}
+
+
+function formatPrice(price) {
+
+    return "₱" + Number(price || 0).toLocaleString(
+        "en-PH",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+function formatDate(date) {
+
+    if (!date) return "N/A";
+
+    return new Date(date).toLocaleString("en-PH");
+
+}
+
+
+function setDashboardVisible() {
+
+    loginPage.style.display = "none";
+    dashboard.style.display = "block";
+
+}
+
+
+function setLoginVisible() {
+
+    dashboard.style.display = "none";
+    loginPage.style.display = "flex";
+
+}
+
+
+/* =====================================
+   ADMIN AUTHENTICATION
+===================================== */
+
+async function checkAdmin(session) {
+
+    if (!session) {
+
+        isAdmin = false;
+        setLoginVisible();
+
+        return;
+
+    }
+
+    // The admin role must be stored in app_metadata.
+    // Do not use user_metadata for authorization.
+
+    const role = session.user.app_metadata?.role;
+
+    if (role !== "admin") {
+
+        isAdmin = false;
+
+        loginMessage.textContent =
+            "Access denied. This account is not an admin.";
+
+        await supabase.auth.signOut();
+
+        setLoginVisible();
+
+        return;
+
+    }
+
+    isAdmin = true;
+
+    setDashboardVisible();
+
+    await loadDashboard();
+
+}
+
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    loginMessage.textContent = "Logging in...";
+
+    const email = document.getElementById("adminEmail").value.trim();
+
+    const password = document.getElementById("adminPassword").value;
+
+    const loginButton = document.getElementById("loginButton");
+
+    loginButton.disabled = true;
+
+    try {
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        await checkAdmin(data.session);
+
+    } catch(error) {
+
+        loginMessage.textContent = error.message;
+
+    } finally {
+
+        loginButton.disabled = false;
+
+    }
+
+});
+
+
+document.getElementById("logoutButton").addEventListener("click", async function() {
+
+    await supabase.auth.signOut();
+
+    isAdmin = false;
+
+    setLoginVisible();
+
+});
+
+
+/* =====================================
+   AUTH SESSION CHECK
+===================================== */
+
+const { data: sessionData } = await supabase.auth.getSession();
+
+await checkAdmin(sessionData.session);
+
+
+supabase.auth.onAuthStateChange(async function(event, session) {
+
+    if (event === "SIGNED_OUT") {
+
+        isAdmin = false;
+
+        setLoginVisible();
+
+    }
+
+});
+
+
+/* =====================================
+   LOAD DASHBOARD
+===================================== */
+
+async function loadDashboard() {
+
+    if (!isAdmin) return;
+
+    showMessage("Loading dashboard...");
+
+    await Promise.all([
+        loadProducts(),
+        loadOrders()
+    ]);
+
+    showMessage("");
+
+    updateStatistics();
+
+}
+
+
+/* =====================================
+   PRODUCT MANAGEMENT
+===================================== */
+
+async function loadProducts() {
+
+    if (!isAdmin) return;
+
+    productsTable.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty">Loading products...</td>
+        </tr>
+    `;
+
+    const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        productsTable.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        showMessage("Unable to load products.");
+
+        return;
+
+    }
+
+    currentProducts = data || [];
+
+    renderProducts();
+
+    updateStatistics();
+
+}
+
+
+function renderProducts() {
+
+    if (currentProducts.length === 0) {
+
+        productsTable.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    No products found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    productsTable.innerHTML = currentProducts.map(product => `
+
+        <tr>
+
+            <td>
+                <img
+                    src="${escapeHTML(product.image_url)}"
+                    alt="${escapeHTML(product.name)}"
+                    onerror="this.style.display='none'"
+                >
+            </td>
+
+            <td>${escapeHTML(product.name)}</td>
+
+            <td>${escapeHTML(product.category || "N/A")}</td>
+
+            <td>${formatPrice(product.price)}</td>
+
+            <td>${escapeHTML(product.stock)}</td>
+
+            <td>
+                <span class="status-text">
+                    ${product.is_active ? "Active" : "Inactive"}
+                </span>
+            </td>
+
+            <td>
+
+                <button
+                    class="edit-btn small-btn"
+                    data-action="edit"
+                    data-id="${escapeHTML(product.id)}"
+                >
+                    Edit
+                </button>
+
+                <button
+                    class="cancel-btn small-btn"
+                    data-action="toggle"
+                    data-id="${escapeHTML(product.id)}"
+                >
+                    ${product.is_active ? "Deactivate" : "Activate"}
+                </button>
+
+                <button
+                    class="danger-btn small-btn"
+                    data-action="delete"
+                    data-id="${escapeHTML(product.id)}"
+                >
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+/* ADD OR EDIT PRODUCT */
+
+productForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!isAdmin) return;
+
+    const id = document.getElementById("productId").value;
+
+    const product = {
+
+        name: document.getElementById("productName").value.trim(),
+
+        category: document.getElementById("productCategory").value.trim(),
+
+        price: Number(document.getElementById("productPrice").value),
+
+        stock: Number(document.getElementById("productStock").value),
+
+        image_url: document.getElementById("productImage").value.trim(),
+
+        description: document.getElementById("productDescription").value.trim(),
+
+        is_active: document.getElementById("productActive").checked
+
+    };
+
+    if (
+        !product.name ||
+        !product.image_url ||
+        !Number.isFinite(product.price) ||
+        !Number.isInteger(product.stock) ||
+        product.price < 0 ||
+        product.stock < 0
+    ) {
+
+        showMessage("Please enter valid product information.");
+
+        return;
+
+    }
+
+    const saveButton = document.getElementById("saveProductButton");
+
+    saveButton.disabled = true;
+
+    try {
+
+        let result;
+
+        if (id) {
+
+            result = await supabase
+                .from("products")
+                .update(product)
+                .eq("id", id);
+
+        } else {
+
+            result = await supabase
+                .from("products")
+                .insert([product]);
+
+        }
+
+        if (result.error) {
+            throw result.error;
+        }
+
+        showMessage(
+            id
+                ? "Product updated successfully!"
+                : "Product added successfully!"
+        );
+
+        clearProductForm();
+
+        await loadProducts();
+
+    } catch(error) {
+
+        showMessage("Product error: " + error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+
+    }
+
+});
+
+
+/* EDIT PRODUCT */
+
+productsTable.addEventListener("click", async function(event) {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button || !isAdmin) return;
+
+    const id = button.dataset.id;
+
+    const action = button.dataset.action;
+
+    const product = currentProducts.find(item => item.id === id);
+
+    if (!product) return;
+
+
+    if (action === "edit") {
+
+        document.getElementById("productId").value = product.id;
+
+        document.getElementById("productName").value = product.name || "";
+
+        document.getElementById("productCategory").value = product.category || "";
+
+        document.getElementById("productPrice").value = product.price;
+
+        document.getElementById("productStock").value = product.stock;
+
+        document.getElementById("productImage").value = product.image_url || "";
+
+        document.getElementById("productDescription").value =
+            product.description || "";
+
+        document.getElementById("productActive").checked =
+            product.is_active;
+
+        document.getElementById("saveProductButton").textContent =
+            "Update Product";
+
+        document.getElementById("productForm").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    if (action === "toggle") {
+
+        const newStatus = !product.is_active;
+
+        const confirmation = confirm(
+            newStatus
+                ? "Activate this product?"
+                : "Deactivate this product?"
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabase
+            .from("products")
+            .update({ is_active: newStatus })
+            .eq("id", id);
+
+        if (error) {
+
+            showMessage(error.message);
+
+            return;
+
+        }
+
+        showMessage("Product status updated.");
+
+        await loadProducts();
+
+    }
+
+
+    if (action === "delete") {
+
+        const confirmation = confirm(
+            "Are you sure you want to permanently delete this product?"
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabase
+            .from("products")
+            .delete()
+            .eq("id", id);
+
+        if (error) {
+
+            showMessage(
+                "Unable to delete product: " + error.message
+            );
+
+            return;
+
+        }
+
+        showMessage("Product deleted successfully.");
+
+        await loadProducts();
+
+    }
+
+});
+
+
+/* CLEAR PRODUCT FORM */
+
+function clearProductForm() {
+
+    productForm.reset();
+
+    document.getElementById("productId").value = "";
+
+    document.getElementById("productActive").checked = true;
+
+    document.getElementById("saveProductButton").textContent =
+        "Add Product";
+
+}
+
+
+document.getElementById("clearProductButton").addEventListener(
+    "click",
+    clearProductForm
+);
+
+
+document.getElementById("refreshProductsButton").addEventListener(
+    "click",
+    loadProducts
+);
+
+
+/* =====================================
+   ORDER MANAGEMENT
+===================================== */
+
+async function loadOrders() {
+
+    if (!isAdmin) return;
+
+    ordersTable.innerHTML = `
+        <tr>
+            <td colspan="9" class="empty">Loading orders...</td>
+        </tr>
+    `;
+
+    const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        ordersTable.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        showMessage("Unable to load orders.");
+
+        return;
+
+    }
+
+    currentOrders = data || [];
+
+    renderOrders();
+
+    updateStatistics();
+
+}
+
+
+function renderOrders() {
+
+    if (currentOrders.length === 0) {
+
+        ordersTable.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty">
+                    No customer orders found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    ordersTable.innerHTML = currentOrders.map(order => {
+
+        const items = Array.isArray(order.items)
+            ? order.items.map(item =>
+                `${escapeHTML(item.name)} × ${escapeHTML(item.quantity)}`
+              ).join("<br>")
+            : "No item details";
+
+
+        return `
+
+            <tr>
+
+                <td>${escapeHTML(order.order_number || order.id)}</td>
+
+                <td>${escapeHTML(order.customer_name)}</td>
+
+                <td>${escapeHTML(order.phone)}</td>
+
+                <td>${items}</td>
+
+                <td>${formatPrice(order.total)}</td>
+
+                <td>${escapeHTML(order.payment_method)}</td>
+
+                <td>
+
+                    <select
+                        class="status-select"
+                        data-order-id="${escapeHTML(order.id)}"
+                        data-field="payment_status"
+                    >
+
+                        ${["Unpaid", "Paid", "Refunded"].map(status => `
+                            <option
+                                value="${status}"
+                                ${order.payment_status === status ? "selected" : ""}
+                            >
+                                ${status}
+                            </option>
+                        `).join("")}
+
+                    </select>
+
+                </td>
+
+                <td>
+
+                    <select
+                        class="status-select"
+                        data-order-id="${escapeHTML(order.id)}"
+                        data-field="status"
+                    >
+
+                        ${["Pending", "Processing", "Completed", "Cancelled"].map(status => `
+                            <option
+                                value="${status}"
+                                ${order.status === status ? "selected" : ""}
+                            >
+                                ${status}
+                            </option>
+                        `).join("")}
+
+                    </select>
+
+                </td>
+
+                <td>${formatDate(order.created_at)}</td>
+
+            </tr>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* UPDATE ORDER STATUS */
+
+ordersTable.addEventListener("change", async function(event) {
+
+    const select = event.target.closest("select[data-order-id]");
+
+    if (!select || !isAdmin) return;
+
+    const orderId = select.dataset.orderId;
+
+    const field = select.dataset.field;
+
+    const value = select.value;
+
+    if (!["status", "payment_status"].includes(field)) return;
+
+    const order = currentOrders.find(item => item.id === orderId);
+
+    if (!order) return;
+
+    const { error } = await supabase
+        .from("orders")
+        .update({ [field]: value })
+        .eq("id", orderId);
+
+    if (error) {
+
+        showMessage("Unable to update order: " + error.message);
+
+        await loadOrders();
+
+        return;
+
+    }
+
+    order[field] = value;
+
+    showMessage("Order updated successfully.");
+
+});
+
+
+document.getElementById("refreshOrdersButton").addEventListener(
+    "click",
+    loadOrders
+);
+
+
+/* =====================================
+   DASHBOARD STATISTICS
+===================================== */
+
+function updateStatistics() {
+
+    document.getElementById("totalProducts").textContent =
+        currentProducts.length;
+
+    document.getElementById("activeProducts").textContent =
+        currentProducts.filter(product => product.is_active).length;
+
+    document.getElementById("totalOrders").textContent =
+        currentOrders.length;
+
+}
+
+</script>
+
+</body>
+</html>
