@@ -8,6 +8,8 @@
 
 <title>About Us | Sài Gòn Phố Floral</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
 
 /* GENERAL */
@@ -18,8 +20,12 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
     background: #F8F0DF;
     color: #222;
     min-height: 100vh;
@@ -32,12 +38,34 @@ a, button {
     cursor: url("flower-cursor.png") 16 16, pointer;
 }
 
-/* HEADER AND ELEGANT GOLD LOGO */
+/* HEADER AND FLORAL GOLD LOGO */
 
 header {
-    background: #FFFDF5;
-    padding: 22px 15px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #E8CD83;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 248, 224, 0.12) 0%,
+            rgba(255, 253, 245, 0.94) 25%,
+            rgba(255, 253, 245, 0.98) 50%,
+            rgba(255, 253, 245, 0.94) 75%,
+            rgba(255, 248, 224, 0.12) 100%
+        ),
+        url("bgflower.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px 15px;
     text-align: center;
+}
+
+header h1,
+header p {
+    position: relative;
+    z-index: 2;
 }
 
 header h1 {
@@ -65,11 +93,12 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 25px;
     flex-wrap: wrap;
+    gap: 15px;
     background: #788B61;
     padding: 10px 15px;
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 1000;
 }
 
@@ -80,30 +109,31 @@ nav .dropdown > a {
     text-decoration: none;
     font-weight: bold;
     padding: 8px 12px;
-    margin: 0;
     border-radius: 7px;
     transition: 0.3s;
 }
 
 nav > a:hover,
-nav .dropdown > a:hover {
+nav .dropdown > a:hover,
+nav > a:focus-visible,
+nav .dropdown > a:focus-visible {
     background: #8B650D;
     color: #F9DE68;
 }
 
 /* DROPDOWN */
 
-nav .dropdown {
+.dropdown {
     position: relative;
 }
 
-nav .dropdown-content {
+.dropdown-content {
     display: none;
     position: absolute;
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    width: 150px;
+    width: 155px;
     background: #F6E7C1;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
@@ -111,23 +141,23 @@ nav .dropdown-content {
     z-index: 2000;
 }
 
-nav .dropdown-content a {
+.dropdown-content a {
     display: block;
     color: #684900;
     text-align: center;
     padding: 12px 8px;
-    margin: 0;
     font-size: 13px;
     text-decoration: none;
 }
 
-nav .dropdown-content a:hover {
+.dropdown-content a:hover,
+.dropdown-content a:focus-visible {
     background: #F9DE68;
-    color: #a00087;
+    color: #684900;
 }
 
-nav .dropdown:hover .dropdown-content,
-nav .dropdown:focus-within .dropdown-content {
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
     display: block;
 }
 
@@ -188,10 +218,10 @@ main {
 /* FOOTER */
 
 footer {
-    background: #788B61;
+    background: #71865B;
     color: white;
     text-align: center;
-    padding: 18px;
+    padding: 15px;
     margin-top: auto;
 }
 
@@ -199,58 +229,85 @@ footer p {
     line-height: 1.7;
 }
 
-/* CONTACT POPUP */
+/* CONTACT POPUPS - SAME STYLE AS SHOP */
 
-.contact-popup {
+.email-popup {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 3000;
+    background: rgba(0,0,0,0.45);
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    z-index: 9999;
+    padding: 15px;
 }
 
-.contact-popup-content {
-    background: #FFFDF5;
-    width: 100%;
-    max-width: 380px;
-    padding: 28px;
+.email-card {
+    background: #F8F0DF;
+    width: 320px;
+    max-width: 100%;
+    padding: 25px;
     border-radius: 20px;
     text-align: center;
+    position: relative;
     box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
 
-.contact-popup-content h3 {
-    color: #9e7816;
-    margin-bottom: 15px;
+.email-card h2 {
+    background: #788B61;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
 }
 
-.contact-popup-content p {
-    line-height: 1.8;
+.email-subtitle {
+    color: #788B61;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.email-content {
+    background: #FFF7E8;
+    padding: 18px;
+    border-radius: 15px;
+    color: #684900;
+}
+
+.email-content h3 {
+    color: #788B61;
+    margin-bottom: 10px;
+}
+
+.email-content p {
+    line-height: 1.6;
+    margin-bottom: 12px;
     overflow-wrap: anywhere;
 }
 
-.close-popup {
-    margin-top: 20px;
-    padding: 9px 22px;
-    border: none;
-    border-radius: 8px;
+.email-content a {
+    display: block;
     background: #788B61;
     color: white;
-    font-family: Georgia, serif;
-    font-weight: bold;
-    cursor: pointer;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
 }
 
-.close-popup:hover {
+.email-content a:hover {
     background: #8B650D;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
+
+    header {
+        padding: 25px 10px;
+        background-position: center;
+    }
 
     header h1 {
         font-size: 27px;
@@ -271,7 +328,11 @@ footer p {
     nav > a,
     nav .dropdown > a {
         font-size: 13px;
-        padding: 8px;
+        padding: 7px;
+    }
+
+    main {
+        padding: 20px 15px;
     }
 
     .about-container {
@@ -286,7 +347,7 @@ footer p {
         font-size: 25px;
     }
 
-    .contact-popup-content {
+    .email-card {
         padding: 23px;
     }
 }
@@ -299,7 +360,7 @@ footer p {
 <!-- HEADER -->
 
 <header>
-    <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
+    <h1>SÀI GÒN PHỐ</h1>
     <p>FLORAL</p>
 </header>
 
@@ -311,6 +372,7 @@ footer p {
 
     <div class="dropdown">
         <a href="shop.html">Shop</a>
+
         <div class="dropdown-content">
             <a href="shop.html?category=cheapest">Cheapest</a>
             <a href="shop.html?category=new">New Arrivals</a>
@@ -322,10 +384,11 @@ footer p {
 
     <div class="dropdown">
         <a href="#" onclick="return false;">Contact</a>
+
         <div class="dropdown-content">
-            <a href="#" onclick="openContact('email'); return false;">Email Us</a>
-            <a href="#" onclick="openContact('phone'); return false;">Phone Number</a>
-            <a href="#" onclick="openContact('location'); return false;">Our Location</a>
+            <a href="#" onclick="openEmail(); return false;">Email Us</a>
+            <a href="#" onclick="openPhone(); return false;">Phone Number</a>
+            <a href="#" onclick="openLocation(); return false;">Our Location</a>
         </div>
     </div>
 
@@ -355,19 +418,97 @@ footer p {
 
 </main>
 
-<!-- CONTACT POPUP -->
+<!-- EMAIL POPUP -->
 
-<div class="contact-popup" id="contactPopup" onclick="closeContact(event)">
+<div id="emailPopup" class="email-popup">
 
-    <div class="contact-popup-content" onclick="event.stopPropagation()">
+    <div class="email-card">
 
-        <h3 id="contactTitle">Contact Us</h3>
+        <h2>✉️ Get in Touch</h2>
 
-        <p id="contactDetails"></p>
+        <p class="email-subtitle">WE'D LOVE TO HEAR FROM YOU</p>
 
-        <button class="close-popup" type="button" onclick="closeContact()">
-            Close
-        </button>
+        <div class="email-content">
+
+            <h3>Email Us</h3>
+
+            <p>info@sai-gon-pho.com</p>
+
+            <p>
+                Have a question or want to order flowers?
+                Send us a message!
+            </p>
+
+            <a href="mailto:info@sai-gon-pho.com">
+                Send an Email ✉️
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LOCATION POPUP -->
+
+<div id="locationPopup" class="email-popup">
+
+    <div class="email-card">
+
+        <h2>📍 Find Us</h2>
+
+        <p class="email-subtitle">COME VISIT OUR FLOWER SHOP</p>
+
+        <div class="email-content">
+
+            <h3>Our Location</h3>
+
+            <p>123 Flower Street, Sài Gòn Phố</p>
+
+            <p>
+                We'd love to welcome you!
+                Visit Sài Gòn Phố Floral and discover
+                our beautiful flower collections.
+            </p>
+
+            <a href="https://maps.app.goo.gl/Jf35zwt8CssRhe1KA"
+               target="_blank"
+               rel="noopener noreferrer">
+                View on Google Maps 📍
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PHONE POPUP -->
+
+<div id="phonePopup" class="email-popup">
+
+    <div class="email-card">
+
+        <h2>📞 Contact Us</h2>
+
+        <p class="email-subtitle">WE'RE JUST A CALL AWAY</p>
+
+        <div class="email-content">
+
+            <h3>Our Phone Number</h3>
+
+            <p>09123456789</p>
+
+            <p>
+                Need help with your flower order?
+                Feel free to give us a call!
+            </p>
+
+            <a href="tel:09123456789">
+                Call Us Now 📞
+            </a>
+
+        </div>
 
     </div>
 
@@ -382,47 +523,44 @@ footer p {
 
 <script>
 
-/* CONTACT POPUP */
+/* CONTACT POPUPS */
 
-function openContact(type) {
-
-    const popup = document.getElementById("contactPopup");
-    const title = document.getElementById("contactTitle");
-    const details = document.getElementById("contactDetails");
-
-    if (type === "email") {
-        title.textContent = "Email Us";
-        details.textContent = "<info@sai-gon-pho.com>";
-    }
-
-    else if (type === "phone") {
-        title.textContent = "Phone Number";
-        details.textContent = "0987654321";
-    }
-
-    else if (type === "location") {
-        title.textContent = "Our Location";
-        details.textContent = "123 Flower Street, Sài Gòn";
-    }
-
-    popup.style.display = "flex";
+function openEmail() {
+    document.getElementById("emailPopup").style.display = "flex";
 }
 
-function closeContact(event) {
-
-    if (event && event.target !== document.getElementById("contactPopup")) {
-        return;
-    }
-
-    document.getElementById("contactPopup").style.display = "none";
+function openPhone() {
+    document.getElementById("phonePopup").style.display = "flex";
 }
 
-/* CLOSE POPUP WITH ESCAPE KEY */
+function openLocation() {
+    document.getElementById("locationPopup").style.display = "flex";
+}
+
+/* CLOSE CONTACT POPUPS WHEN CLICKING OUTSIDE */
+
+document.querySelectorAll(".email-popup").forEach(function(popup) {
+
+    popup.addEventListener("click", function(event) {
+
+        if (event.target === popup) {
+            popup.style.display = "none";
+        }
+
+    });
+
+});
+
+/* CLOSE CONTACT POPUPS WITH ESCAPE KEY */
 
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
-        document.getElementById("contactPopup").style.display = "none";
+
+        document.getElementById("emailPopup").style.display = "none";
+        document.getElementById("phonePopup").style.display = "none";
+        document.getElementById("locationPopup").style.display = "none";
+
     }
 
 });

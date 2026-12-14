@@ -35,8 +35,23 @@ a, button, input, label {
 /* HEADER AND LOGO */
 
 header {
-    background: #FFFDF5;
-    padding: 22px 15px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #E8CD83;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 248, 224, 0.12) 0%,
+            rgba(255, 253, 245, 0.94) 25%,
+            rgba(255, 253, 245, 0.98) 50%,
+            rgba(255, 253, 245, 0.94) 75%,
+            rgba(255, 248, 224, 0.12) 100%
+        ),
+        url("");
+    background-size: cover;
+    background-position: center;
+    padding: 30px 15px;
     text-align: center;
 }
 
@@ -434,7 +449,7 @@ footer p {
 <!-- HEADER -->
 
 <header id="home">
-    <h1>🌻 SÀI GÒN PHỐ 🌻</h1>
+    <h1> SÀI GÒN PHỐ </h1>
     <p>FLORAL</p>
 </header>
 
@@ -571,7 +586,7 @@ footer p {
                 Send us a message!
             </p>
 
-            <a href="mailto:yourname@email.com">
+            <a href="mailto:info@sai-gon-pho.com">
                 Send an Email ✉️
             </a>
         </div>
