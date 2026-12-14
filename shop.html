@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,27 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-
 * {
     cursor: url("flower-cursor.png") 16 16, auto;
 }
 
-button,
-a,
-select,
-input,
-textarea {
+button, a, select, input, textarea {
     cursor: url("flower-cursor.png") 16 16, pointer;
 }
-
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Playfair Display',Georgia,serif;background:#F8F0DF;min-height:100vh;color:#222;display:flex;flex-direction:column;cursor:url("flower-cursor.png") 16 16,auto}
 a,button,input{cursor:url("flower-cursor.png") 16 16,pointer}
-header{background:linear-gradient(90deg,rgba(255,248,224,.12),rgba(255, 255, 255, 0.98),rgba(255,248,224,.12)),#E8CD83;padding:30px 15px;text-align:center}
+
+header{background:linear-gradient(90deg,rgba(255,248,224,.12),rgba(255,255,255,.98),rgba(255,248,224,.12)),#E8CD83;padding:30px 15px;text-align:center}
 header h1{color:#FFFDF5;font-family:Georgia,serif;font-size:48px;font-weight:normal;letter-spacing:5px;-webkit-text-stroke:1.5px #D8B96B}
 header p{color:#B69B64;margin-top:5px;font-size:14px;letter-spacing:5px;font-weight:bold}
+
 nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:15px;background:#788B61;padding:10px 15px;position:sticky;top:0;z-index:1000}
 nav>a,.dropdown>a{display:block;color:white;text-decoration:none;font-weight:bold;padding:8px 12px;border-radius:7px}
 nav>a:hover,.dropdown>a:hover{background:#8B650D;color:#F9DE68}
@@ -37,9 +34,11 @@ nav>a:hover,.dropdown>a:hover{background:#8B650D;color:#F9DE68}
 .dropdown-content a{display:block;color:#684900;text-align:center;padding:12px 8px;font-size:13px;text-decoration:none}
 .dropdown-content a:hover{background:#F9DE68}
 .dropdown:hover .dropdown-content,.dropdown:focus-within .dropdown-content{display:block}
+
 .shop-title{text-align:center;padding:35px 15px 20px}
 .shop-title h2{color:#9e7816;margin-bottom:15px}
 .shop-title p{font-size:17px}
+
 main{display:flex;gap:25px;padding:25px;align-items:flex-start;flex:1}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;flex:1;width:100%}
 .flower{background:#F6E7C1;padding:15px;border-radius:25px;text-align:center;box-shadow:0 5px 15px #0002;transition:.3s}
@@ -48,9 +47,11 @@ main{display:flex;gap:25px;padding:25px;align-items:flex-start;flex:1}
 .flower h3{margin:12px 0}
 .flower p{line-height:1.5;margin-top:5px}
 .price{color:#1a3500;font-size:20px;font-weight:bold}
+
 button{padding:11px 15px;background:#F9DE68;color:#000;border:0;border-radius:8px;font-size:14px;margin-top:12px;font-weight:bold}
 button:hover{background:#9e7816;color:white}
 button:disabled{background:#bbb;color:#555;cursor:not-allowed}
+
 .cart{background:#F6E7C1;padding:20px;border-radius:15px;width:310px;flex-shrink:0;box-shadow:0 5px 15px #0002;position:sticky;top:75px;font-weight:bold}
 .cart h2{text-align:center}
 .cart-item{border-bottom:1px solid #B87524;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -58,22 +59,27 @@ button:disabled{background:#bbb;color:#555;cursor:not-allowed}
 .total{font-size:21px;margin-top:20px;text-align:center}
 .checkout,.cancel{width:100%;padding:13px;font-size:16px}
 .empty{text-align:center;padding:20px 0}
+
 footer{background:#71865B;color:white;text-align:center;padding:15px;margin-top:auto}
 footer p{line-height:1.7}
+
 .email-popup,.modal{display:none;position:fixed;inset:0;justify-content:center;align-items:center;padding:15px;z-index:9999;background:#0008}
 .email-card{background:#F8F0DF;width:320px;max-width:100%;padding:25px;border-radius:20px;text-align:center}
 .email-card h2{background:#788B61;color:white;padding:15px;border-radius:12px}
 .email-content{background:#FFF7E8;padding:18px;border-radius:15px;color:#684900;margin-top:15px}
 .email-content p{line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
 .email-content a{display:block;background:#788B61;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:15px}
+
 .modal.active{display:flex;overflow-y:auto}
 .modal-content{background:#FFF1D6;width:100%;max-width:490px;padding:25px;border-radius:18px;margin:auto;border:2px solid #E4BE85;position:relative}
 .modal-content h2{text-align:center;color:#593519;margin-bottom:10px}
 .modal-content label{display:block;font-weight:bold;color:#593519;margin-top:15px}
 .modal-content input:not([type=radio]){width:100%;padding:12px;margin-top:7px;border:1.5px solid #E4BE85;border-radius:8px;font-size:15px;background:#FFFAF0}
+
 .order-summary{background:#F9DFB0;border:1px solid #E4BE85;border-radius:10px;padding:15px;margin:15px 0;color:#593519}
 .summary-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #E4BE85}
 .summary-total{display:flex;justify-content:space-between;margin-top:12px;font-weight:bold}
+
 .payment-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 .modal-content label.payment-option{border:2px solid #E4BE85;border-radius:12px;padding:12px 8px;background:#FFFAF0;display:flex;align-items:center;gap:9px;min-height:68px;margin-top:0}
 .payment-option.selected{border:3px solid #B87524;background:#F9DFB0}
@@ -81,10 +87,12 @@ footer p{line-height:1.7}
 .payment-logo{width:48px;height:36px;object-fit:contain}
 .payment-name{font-weight:bold;font-size:14px;color:#593519}
 .payment-note{font-size:12px;color:#80664D;margin-top:12px;line-height:1.5}
+
 .modal-buttons{display:flex;gap:10px}
 .modal-buttons button{flex:1}
 .confirm-btn{background:#B87524;color:white}
 .close-btn{background:#E6C58D;color:#593519}
+
 .receipt{background:#FFFAF0;color:#593519;padding:22px;border-radius:10px;margin-top:15px;border:1px solid #E4BE85}
 .receipt-header{text-align:center;border-bottom:2px dashed #D5AD6D;padding-bottom:15px}
 .receipt-header h2{color:#B87524}
@@ -95,13 +103,33 @@ footer p{line-height:1.7}
 .receipt-total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;color:#8A4E12;padding:12px 0;border-top:2px dashed #D5AD6D}
 .payment-status{background:#F9DFB0;color:#805018;text-align:center;padding:12px;border-radius:8px;font-weight:bold;margin-top:12px}
 .receipt-thanks{text-align:center;margin-top:20px;font-size:13px;color:#80664D}
+
 .cancellation-box{background:#fff0d2;border:1px solid #D5AD6D;padding:12px;border-radius:9px;margin-top:12px;text-align:center;color:#684900}
 #cancelCountdown{font-size:20px;font-weight:bold}
+
 .falling-flower{position:fixed;top:-40px;z-index:3001;pointer-events:none;animation:flowerFall linear forwards}
 @keyframes flowerFall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
-@media(max-width:800px){main{flex-direction:column}.cart{width:100%;position:static}.products{width:100%}}
-@media(max-width:480px){header h1{font-size:27px;letter-spacing:2px}header p{font-size:12px}nav{gap:5px}nav>a,.dropdown>a{padding:7px;font-size:13px}main{padding:15px}.modal-content{padding:18px}.modal-buttons{flex-direction:column}}
-@media print{body.printing *{visibility:hidden!important}body.printing #receiptPanel,body.printing #receiptPanel *{visibility:visible!important}body.printing #receiptPanel{display:block!important;position:absolute;left:0;top:0;width:100%;background:white}body.printing .no-print{display:none!important}}
+
+@media(max-width:800px){
+    main{flex-direction:column}
+    .cart{width:100%;position:static}
+    .products{width:100%}
+}
+@media(max-width:480px){
+    header h1{font-size:27px;letter-spacing:2px}
+    header p{font-size:12px}
+    nav{gap:5px}
+    nav>a,.dropdown>a{padding:7px;font-size:13px}
+    main{padding:15px}
+    .modal-content{padding:18px}
+    .modal-buttons{flex-direction:column}
+}
+@media print{
+    body.printing *{visibility:hidden!important}
+    body.printing #receiptPanel,body.printing #receiptPanel *{visibility:visible!important}
+    body.printing #receiptPanel{display:block!important;position:absolute;left:0;top:0;width:100%;background:white}
+    body.printing .no-print{display:none!important}
+}
 </style>
 </head>
 
@@ -289,28 +317,33 @@ let flowerInterval = null;
 function openPopup(id){
     document.getElementById(id).style.display="flex";
 }
+
 function closePopup(id){
     document.getElementById(id).style.display="none";
 }
 
 function startFallingFlowers(){
     stopFallingFlowers();
+
     flowerInterval=setInterval(()=>{
         if(!document.getElementById("checkoutModal").classList.contains("active") ||
            document.getElementById("checkoutFormSection").style.display==="none"){
             stopFallingFlowers();
             return;
         }
+
         const flower=document.createElement("span");
         flower.className="falling-flower";
         flower.textContent=["🌻","🌼","🌷","🌸","🌺","🌹"][Math.floor(Math.random()*6)];
         flower.style.left=Math.random()*window.innerWidth+"px";
         flower.style.fontSize=(16+Math.random()*18)+"px";
         flower.style.animationDuration=(4+Math.random()*3)+"s";
+
         document.body.appendChild(flower);
         setTimeout(()=>flower.remove(),8000);
     },450);
 }
+
 function stopFallingFlowers(){
     clearInterval(flowerInterval);
     flowerInterval=null;
@@ -318,13 +351,26 @@ function stopFallingFlowers(){
 }
 
 function money(value){
-    return Number(value).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+    return Number(value).toLocaleString("en-PH",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
 }
 
 function addToCart(name,price,productId){
     const existing=cart.find(item=>item.productId===productId);
-    if(existing) existing.quantity++;
-    else cart.push({productId,name,price:Number(price),quantity:1});
+
+    if(existing){
+        existing.quantity++;
+    }else{
+        cart.push({
+            productId:String(productId),
+            name,
+            price:Number(price),
+            quantity:1
+        });
+    }
+
     updateCart();
 }
 
@@ -335,15 +381,22 @@ function removeItem(productId){
 
 function changeQuantity(productId,amount){
     const item=cart.find(item=>item.productId===productId);
+
     if(!item)return;
+
     item.quantity+=amount;
-    if(item.quantity<=0)removeItem(productId);
-    else updateCart();
+
+    if(item.quantity<=0){
+        removeItem(productId);
+    }else{
+        updateCart();
+    }
 }
 
 function updateCart(){
     const container=document.getElementById("cart-items");
     container.innerHTML="";
+
     let total=0;
 
     if(cart.length===0){
@@ -358,6 +411,7 @@ function updateCart(){
         row.className="cart-item";
 
         const details=document.createElement("div");
+
         const name=document.createElement("strong");
         name.textContent=item.name;
 
@@ -398,11 +452,13 @@ function buyNow(){
 
     const checkoutItems=document.getElementById("checkoutItems");
     checkoutItems.innerHTML="";
+
     let total=0;
 
     cart.forEach(item=>{
         const subtotal=item.price*item.quantity;
         total+=subtotal;
+
         const row=document.createElement("div");
         row.className="summary-item";
 
@@ -418,11 +474,13 @@ function buyNow(){
 
     document.getElementById("checkoutTotal").textContent=money(total);
     document.getElementById("customerForm").reset();
+
     updatePaymentSelection();
 
     document.getElementById("checkoutFormSection").style.display="block";
     document.getElementById("receiptPanel").style.display="none";
     document.getElementById("checkoutModal").classList.add("active");
+
     startFallingFlowers();
 }
 
@@ -467,7 +525,16 @@ document.getElementById("customerForm").addEventListener("submit",async function
     button.textContent="Submitting Order...";
 
     try{
-        const result=await window.submitOrderToDatabase(cart,name,phone,payment);
+        if(typeof window.submitOrderToDatabase!=="function"){
+            throw new Error("The database connection is not ready. Please refresh the page.");
+        }
+
+        const result=await window.submitOrderToDatabase(
+            orderedItems,
+            name,
+            phone,
+            payment
+        );
 
         if(!result.success){
             alert(result.message);
@@ -477,11 +544,17 @@ document.getElementById("customerForm").addEventListener("submit",async function
         const order=result.data;
         currentOrderId=order.id;
 
-        const createdAt=new Date(order.created_at);
+        const createdAt=new Date(order.created_at || Date.now());
+
         cancellationDeadline=createdAt.getTime()+5*60*1000;
 
         document.getElementById("receiptNumber").textContent=order.order_number;
-        document.getElementById("receiptDate").textContent=createdAt.toLocaleDateString("en-PH",{year:"numeric",month:"long",day:"numeric"});
+        document.getElementById("receiptDate").textContent=createdAt.toLocaleDateString("en-PH",{
+            year:"numeric",
+            month:"long",
+            day:"numeric"
+        });
+
         document.getElementById("receiptTime").textContent=createdAt.toLocaleTimeString("en-PH");
         document.getElementById("receiptName").textContent=name;
         document.getElementById("receiptPhone").textContent=phone;
@@ -492,6 +565,7 @@ document.getElementById("customerForm").addEventListener("submit",async function
 
         orderedItems.forEach(item=>{
             const row=document.createElement("tr");
+
             const product=document.createElement("td");
             const quantity=document.createElement("td");
             const price=document.createElement("td");
@@ -508,16 +582,18 @@ document.getElementById("customerForm").addEventListener("submit",async function
         document.getElementById("paymentStatus").textContent="ORDER PLACED - Payment is pending verification.";
 
         stopFallingFlowers();
+
         document.getElementById("checkoutFormSection").style.display="none";
         document.getElementById("receiptPanel").style.display="block";
 
         cart=[];
         updateCart();
+
         startCancellationCountdown();
 
     }catch(error){
-        console.error(error);
-        alert("Something went wrong while submitting your order. Please try again.");
+        console.error("Checkout error:",error);
+        alert(error.message || "Something went wrong while submitting your order. Please try again.");
     }finally{
         button.disabled=false;
         button.textContent="Confirm Order";
@@ -532,6 +608,8 @@ function startCancellationCountdown(){
     const countdown=document.getElementById("cancelCountdown");
 
     button.style.display="inline-block";
+    button.disabled=false;
+    button.textContent="Cancel This Order";
     message.textContent="";
 
     function updateCountdown(){
@@ -571,6 +649,7 @@ async function cancelPlacedOrder(){
     }
 
     const confirmed=confirm("Are you sure you want to cancel this order?");
+
     if(!confirmed)return;
 
     const button=document.getElementById("cancelOrderButton");
@@ -578,32 +657,40 @@ async function cancelPlacedOrder(){
     button.textContent="Cancelling...";
 
     try{
+        if(typeof window.cancelOrderInDatabase!=="function"){
+            throw new Error("The cancellation service is not ready.");
+        }
+
         const result=await window.cancelOrderInDatabase(currentOrderId);
 
         if(!result.success){
             alert(result.message);
+
             if(result.expired){
                 clearInterval(countdownInterval);
                 document.getElementById("cancelCountdown").textContent="00:00";
                 button.style.display="none";
                 document.getElementById("cancellationMessage").textContent="The cancellation period has expired.";
             }
+
             return;
         }
 
         clearInterval(countdownInterval);
+
         document.getElementById("cancelCountdown").textContent="CANCELLED";
         document.getElementById("cancellationBox").querySelector("p").textContent="Your order has been cancelled.";
         button.style.display="none";
         document.getElementById("cancellationMessage").textContent="Your flower stock has been restored.";
         document.getElementById("paymentStatus").textContent="ORDER CANCELLED";
+
         currentOrderId=null;
 
         alert("Your order was successfully cancelled.");
 
     }catch(error){
-        console.error(error);
-        alert("Unable to cancel the order. Please try again.");
+        console.error("Cancellation error:",error);
+        alert(error.message || "Unable to cancel the order. Please try again.");
     }finally{
         button.disabled=false;
         button.textContent="Cancel This Order";
@@ -628,6 +715,7 @@ function cancelOrder(){
         alert("Your cart is already empty!");
         return;
     }
+
     if(confirm("Are you sure you want to clear your cart?")){
         cart=[];
         updateCart();
@@ -653,14 +741,16 @@ document.addEventListener("keydown",function(event){
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
-/* REPLACE THESE TWO VALUES WITH YOUR REAL SUPABASE DETAILS */
 const SUPABASE_URL="https://dfjizlybawbvqkpxiyvh.supabase.co";
+
+/* Replace this with your existing Supabase publishable key. */
 const SUPABASE_KEY="sb_publishable_b4gsDpCQbz4YGzuuJHtTDg_CQtFXHgg";
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function loadStoreProducts(){
     const container=document.getElementById("products");
+
     container.innerHTML="<p>Loading our beautiful flowers... 🌻</p>";
 
     const {data:products,error}=await supabase
@@ -684,12 +774,21 @@ async function loadStoreProducts(){
 
     const params=new URLSearchParams(window.location.search);
     const category=params.get("category");
+
     let visibleProducts=[...products];
 
     if(category==="cheapest"){
         visibleProducts.sort((a,b)=>Number(a.price)-Number(b.price));
     }else if(category==="new"){
+        visibleProducts=visibleProducts.filter(product=>product.category==="new");
         visibleProducts.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    }else if(category==="bestsellers"){
+        visibleProducts=visibleProducts.filter(product=>product.category==="bestsellers");
+    }
+
+    if(visibleProducts.length===0){
+        container.textContent="No flowers are currently available in this category.";
+        return;
     }
 
     visibleProducts.forEach(product=>{
@@ -700,7 +799,9 @@ async function loadStoreProducts(){
         image.src=product.image_url || "flower-placeholder.png";
         image.alt=product.name;
         image.loading="lazy";
-        image.onerror=function(){this.style.display="none";};
+        image.onerror=function(){
+            this.style.display="none";
+        };
 
         const title=document.createElement("h3");
         title.textContent=product.name;
@@ -726,8 +827,13 @@ async function loadStoreProducts(){
         }else{
             stock.textContent=product.stock+" available";
             button.textContent="Add to Cart";
+
             button.addEventListener("click",()=>{
-                window.addToCart(product.name,Number(product.price),product.id);
+                window.addToCart(
+                    product.name,
+                    Number(product.price),
+                    product.id
+                );
             });
         }
 
@@ -736,11 +842,25 @@ async function loadStoreProducts(){
     });
 }
 
-window.submitOrderToDatabase=async function(cart,name,phone,payment){
+/* Make the cart function available to the Supabase module. */
+window.addToCart=window.addToCart || function(name,price,productId){
+    console.error("The cart function was not loaded correctly.");
+};
+
+/* Submit order to Supabase. */
+window.submitOrderToDatabase=async function(cartItems,name,phone,payment){
     try{
-        const items=cart.map(item=>({
-            product_id:item.productId,
-            quantity:item.quantity
+        /*
+          IMPORTANT:
+          The SQL function expects each item to contain:
+          id and quantity.
+
+          Your cart stores the ID as productId.
+          This converts productId into id before sending it.
+        */
+        const items=cartItems.map(item=>({
+            id:item.productId,
+            quantity:Number(item.quantity)
         }));
 
         const {data,error}=await supabase.rpc("place_customer_order",{
@@ -752,6 +872,7 @@ window.submitOrderToDatabase=async function(cart,name,phone,payment){
 
         if(error){
             console.error("Order database error:",error);
+
             return {
                 success:false,
                 message:error.message || "Your order could not be submitted."
@@ -759,6 +880,8 @@ window.submitOrderToDatabase=async function(cart,name,phone,payment){
         }
 
         if(!data || !data.id || !data.order_number){
+            console.error("Unexpected order response:",data);
+
             return {
                 success:false,
                 message:"The database did not return a complete order confirmation."
@@ -767,17 +890,25 @@ window.submitOrderToDatabase=async function(cart,name,phone,payment){
 
         await loadStoreProducts();
 
-        return {success:true,data};
+        return {
+            success:true,
+            data:{
+                ...data,
+                created_at:data.created_at || new Date().toISOString()
+            }
+        };
 
     }catch(error){
-        console.error(error);
+        console.error("Order submission error:",error);
+
         return {
             success:false,
-            message:"Something went wrong. Please try again."
+            message:error.message || "Something went wrong. Please try again."
         };
     }
 };
 
+/* Cancel order in Supabase. */
 window.cancelOrderInDatabase=async function(orderId){
     try{
         const {data,error}=await supabase.rpc("cancel_customer_order",{
@@ -786,7 +917,11 @@ window.cancelOrderInDatabase=async function(orderId){
 
         if(error){
             console.error("Cancellation error:",error);
-            const expired=(error.message || "").toLowerCase().includes("period has expired");
+
+            const expired=(error.message || "")
+                .toLowerCase()
+                .includes("period has expired");
+
             return {
                 success:false,
                 expired,
@@ -804,21 +939,24 @@ window.cancelOrderInDatabase=async function(orderId){
         }
 
         await loadStoreProducts();
-        return {success:true,data};
+
+        return {
+            success:true,
+            data
+        };
 
     }catch(error){
-        console.error(error);
+        console.error("Cancellation error:",error);
+
         return {
             success:false,
-            message:"Something went wrong while cancelling your order."
+            message:error.message || "Something went wrong while cancelling your order."
         };
     }
 };
 
-window.addToCart=window.addToCart || function(){};
+/* Load products when the page opens. */
 loadStoreProducts();
-
-
 
 </script>
 
